@@ -1,0 +1,93 @@
+﻿id,name_ja,name_en,rewind_level,tags,source_name,source_url,source_notes,howto_url,player_creator,alternate_names,skilltree_x,skilltree_y,status
+T0001,スロー＆キャッチ,Throw & Catch,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,basic prerequisite; 5A weight not required,,,,,,needs review
+T0002,スリーパー（ロング・スリーパー）,Sleeper / Long Sleeper,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,5 seconds+ sleep,,,,,,needs review
+T0003,バインド,Bind,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0004,フロント・トラピーズ,Front Trapeze,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0005,ブレインツイスター,Brain Twister,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0006,ブレイン・ツイスター２,Brain Twister 2,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,continuous until bind,,,,,,needs review
+T0007,サイド・スロー,Side Throw,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0008,トラピーズ,Trapeze,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0009,リバース・トラピーズ／サイド・バインド,Reverse Trapeze / Side Bind,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0010,1.5トラピーズ（トラピーズ＆ブラザー）,1.5 Trapeze / Trapeze & Brother,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0011,1.5マウント,1.5 Mount,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0012,ダブル・オア・ナッシング,Double or Nothing,Level 0,Basic / prerequisite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0013,トラピーズ・スイッチ,Trapeze Switch,Level 1,Mount / switch,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,1+ round trip / 2+ switches,,,,,,needs review
+T0014,360（スリーシックスティ）,360 / Three-Sixty,Level 1,Swing / rotation,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0015,ウエイト・スイング・ダブル・オン・トラピーズ,Weight Swing Double on Trapeze,Level 1,Mount / swing,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0016,ハーフ・スイング・リピート,Half Swing Repeat,Level 1,Repeat / swing,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0017,スライド・スイッチ,Slide Switch,Level 1,Switch,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,2+ round trips,,,,,,needs review
+T0018,ロック・ウエイト・アラウンド,Lock Weight Around,Level 1,Weight orbit,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,3+ rotations,,,,,,needs review
+T0019,ヌンチャク,Nunchaku,Level 1,EX / freestyle,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0020,エアリアル,Aerial,Level 2,Aerial,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0021,クロス・アーム・360,Cross Arm 360,Level 2,Cross-arm / rotation,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0022,イージー・メルトダウン（ジャンプ）,Easy Meltdown / Meltdown Jump,Level 2,Meltdown / jump,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0023,ブレインツイスター・360,Brain Twister 360,Level 2,Rotation / mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0024,360・トゥ・アンダー・マウント,360 to Under Mount,Level 2,Mount / rotation,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0025,スイングアップ・トラピーズ,Swing Up Trapeze,Level 2,Mount / swing,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0026,ラビット・サマーソルト,Rabbit Somersault,Level 2,Somersault,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0027,スイング・アンロック,Swing Unlock,Level 2,Unlock / swing,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,3+ repetitions,,,,,,needs review
+T0028,360＆リバース・フーディーニ・マウント,360 & Reverse Houdini Mount,Level 2,Mount / rotation,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0029,ウインドミル,Windmill,Level 2,Repeat / swing,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,3+ repetitions,,,,,,needs review
+T0030,ペンデュラム・グリーン・トライアングル,Pendulum Green Triangle,Level 2,Triangle / pendulum,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0031,ショート・ビー・スティング,Short Bee Sting,Level 2,Bee Sting / mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0032,ロールオーバー,Rollover,Level 2,EX / freestyle,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source; 5+ repetitions,,,,,,needs review
+T0033,ヌンチャクコンボ,Nunchaku Combo,Level 2,EX / combo,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0034,メルトダウン・ジャンプ,Meltdown Jump,Level 3,Meltdown / jump,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0035,360・ジャンプ,360 Jump,Level 3,Jump / rotation,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0036,360・ジャンプ・スイッチ,360 Jump Switch,Level 3,Jump / switch,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0037,リバース・360,Reverse 360,Level 3,Rotation,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0038,ストリング・ディレクション・チェンジ,String Direction Change,Level 3,Direction change,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0039,ブーメラン・スイッチ,Boomerang Switch,Level 3,Switch,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,2+ round trips,,,,,,needs review
+T0040,ベーシック・ストール,Basic Stall,Level 3,Stall,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0041,スイング・アンダー・マウント・リピート,Swing Under Mount Repeat,Level 3,Mount / repeat,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0042,ウエイト・スロー・トラピーズ,Weight Throw Trapeze / Freehand Reverse Trapeze,Level 3,EX / throw,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0043,カンフー・エアリアル,Kung Fu Aerial,Level 3,EX / aerial,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0044,ダイジロー・フェイク・グリーン・トライアングル,Daijiro Fake Green Triangle,Level 4,Triangle,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0045,ダブル・オン・スピン,Double on Spin,Level 4,Spin / mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,3+ rotations,,,,,,needs review
+T0046,ハーフ・ビー・スティング,Half Bee Sting,Level 4,Bee Sting / mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0047,リフトアップ・ダブル・オン・マウント,Lift Up Double on Mount,Level 4,Mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0048,ワンハンド・アンダー・マウント,One Hand Under Mount,Level 4,Mount / one hand,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0049,エレクトリック・ファン,Electric Fan,Level 4,Fan / repeat,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0050,360・エアリアル,360 Aerial,Level 4,Aerial / rotation,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0051,ディレクション・チェンジ・ダブル・オン・マウント,Direction Change Double on Mount,Level 4,Direction change / mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0052,5Aピンホイール,5A Pinwheel / Big Reverse 360,Level 4,Pinwheel,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0053,5A1.5トラピーズ,5A 1.5 Trapeze,Level 4,Mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0054,5Aダブル・オア・ナッシング,5A Double or Nothing,Level 4,Mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0055,5Aアトム・マウント,5A Atom Mount,Level 4,Mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0056,5A1.5マウント,5A 1.5 Mount,Level 4,Mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0057,メルトダウン・ジャンプ・パス,Meltdown Jump Pass,Level 4,Meltdown / pass,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0058,エアリアル・スタート（ベーシック）,Aerial Start (Basic),Level 4,EX / aerial start,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0059,ハブ・トラップ,Hub Trap,Level 4,EX / trap,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0060,720（セブントゥエンティ）,720 / Seven-Twenty,Level 5,Rotation,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0061,ショルダー・ポップ,Shoulder Pop,Level 5,Shoulder / pop,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0062,イーライ・ホップ・チョップ,Eli Hop Chop,Level 5,Hop / chop,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,2+ repetitions,,,,,,needs review
+T0063,ウエイト・トゥ・グリーン・トライアングル,Weight to Green Triangle,Level 5,Triangle / weight,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0064,レイジー・レッグ,Lazy Leg / Under the Leg Through Bottom Mount,Level 5,Under-leg / mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0065,ビー・スティング・トゥ・ショルダー,Bee Sting to Shoulder,Level 7,Bee Sting / shoulder,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0066,“Where is my dream?” コンボ,Where is my Dream? Combo,Level 7,Combo,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0067,ヘリコプター・グリーン・トライアングル,Helicopter Green Triangle,Level 7,Triangle / helicopter,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0068,プロペラ,Propeller,Level 7,Propeller / repeat,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,5+ rotations,,,,,,needs review
+T0069,オンストリング・プロペラ,On-string Propeller,Level 7,Propeller,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,3+ rotations,,,,,,needs review
+T0070,ダブル・オン・ビー・スティング,Double on Bee Sting,Level 7,Bee Sting / mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0071,5Aジェノサイド（スターリン・クインバージョン）,5A Genocide (Starlin Quim version),Level 7,Genocide,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0072,ビー・スティング・ディレクション・チェンジ,Bee Sting Direction Change,Level 7,Bee Sting / direction change,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0073,ダブル・オア・ナッシング・スイッチ,Double or Nothing Switch,Level 7,Switch / mount,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0074,ウィップ＆スクープ,Whip & Scoop,Level 9+,Whip / scoop,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0075,オルタネイト・クロス・バタフライ,Alternate Cross Butterfly,Level 9+,Butterfly,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0076,ディレクション・チェンジ・ローラーコースター,Direction Change Roller Coaster,Level 9+,Direction change,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0077,昇龍拳,Shoryuken,Level 9+,Advanced / named trick,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0078,ピンチ・インフィニット・ビー・スティング,Pinch Infinite Bee Sting,Level 9+,Bee Sting / infinite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,3+ repetitions,,,,,,needs review
+T0079,インフィニット・ビー・スティング,Infinite Bee Sting,Level 9+,Bee Sting / infinite,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,3+ repetitions,,,,,,needs review
+T0080,エアリアル・ビー・スティング,Aerial Bee Sting,Level 9+,Aerial / Bee Sting,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0081,サイレン,Siren,Level 9+,Advanced / combo-like,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0082,プライド,Pride,Level 9+,Advanced,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0083,クミテ（組手）,Kumite,Level 9+,Advanced,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0084,エアリアル・プロペラ,Aerial Propeller / Propeller Jump,Level 9+,Aerial / propeller,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,,,,,,,needs review
+T0085,ホリゾンタル・スパイラルス,Horizontal Spirals,Level 9+,EX / horizontal,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0086,ホリゾンタル・ターンスタイルス,Horizontal Turnstiles,Level 9+,EX / horizontal,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0087,ターンスタイル・ストールズ,Turnstile Stalls,Level 9+,EX / stall,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0088,エーテル,Ether,Level 9+,EX / advanced,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0089,ウエイト・トゥ・インバーテッド・スーサイド・グリーン・トライアングル,Weight to Inverted Suicide Green Triangle,Level 9+,EX / triangle,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0090,360・エアリアル・ピルエット・トラピーズ,360 Aerial Pirouette Trapeze,Level 9+,EX / aerial,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0091,5Aジェノサイド（石川空バージョン）,5A Genocide (Sora Ishikawa version),Level 9+,EX / genocide,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review
+T0092,5Aホリゾンタル・ジェノサイド（エクスカリバー）,5A Horizontal Genocide (Excalibur),Level 9+,EX / genocide,REWIND 5A Trick List,https://trick.yoyorewind.com/5a/,EX label on source,,,,,,needs review

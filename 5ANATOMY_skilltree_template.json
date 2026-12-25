@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1",
+  "description": "User-authored skill tree placement and connections; trick records live in tricks CSV/JSON.",
+  "nodes": [],
+  "edges": [],
+  "note": "Do not infer node coordinates or prerequisite edges from REWIND levels. User will arrange and define the tree."
+}
