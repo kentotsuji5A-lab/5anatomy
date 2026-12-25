@@ -28,38 +28,55 @@ header p {
   color: #999;
 }
 
-main {
-  padding: 20px;
-  overflow-x: auto;
+#status {
+  margin: 15px;
+  padding: 12px;
+  color: #9cff57;
+  background: #202620;
+  border-radius: 8px;
 }
 
-#tree {
-  position: relative;
-  width: 500px;
-  height: 400px;
-  margin: 20px auto;
+#map {
+  width: 100%;
+  height: 65vh;
+  min-height: 400px;
+  overflow: hidden;
   background: #171d17;
   border: 1px solid #444;
-  border-radius: 16px;
+  border-radius: 12px;
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+}
+
+#map:active {
+  cursor: grabbing;
+}
+
+#world {
+  position: absolute;
+  width: 1000px;
+  height: 800px;
+  transform-origin: 0 0;
 }
 
 #connections {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  width: 1000px;
+  height: 800px;
   pointer-events: none;
 }
 
 line {
   stroke: #8cff42;
   stroke-width: 3;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 .node {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 130px;
+  width: 150px;
   padding: 14px 8px;
   box-sizing: border-box;
   background: #252d25;
@@ -87,9 +104,23 @@ line {
   margin-top: 5px;
 }
 
+.controls {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+}
+
+.controls button {
+  padding: 10px 18px;
+  background: #252d25;
+  color: #9cff57;
+  border: 1px solid #8cff42;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
 #detail {
-  max-width: 500px;
-  margin: 30px auto;
+  margin: 20px 15px;
   padding: 20px;
   background: #202620;
   border-radius: 12px;
@@ -98,20 +129,6 @@ line {
 
 #detail h2 {
   color: #9cff57;
-}
-
-#detail p {
-  line-height: 1.7;
-}
-
-#status {
-  max-width: 500px;
-  margin: 20px auto;
-  padding: 15px;
-  background: #202620;
-  border-radius: 8px;
-  color: #9cff57;
-  overflow-wrap: anywhere;
 }
 
 </style>
@@ -124,58 +141,101 @@ line {
   <p>5A Yo-Yo Skill Tree</p>
 </header>
 
-<main>
+<div id="status">JSON読み込み中...</div>
 
-  <div id="status">JSON読み込み準備中...</div>
+<div class="controls">
+  <button onclick="zoomIn()">＋ 拡大</button>
+  <button onclick="zoomOut()">－ 縮小</button>
+  <button onclick="resetMap()">リセット</button>
+</div>
 
-  <div id="tree">
-    <svg id="connections"></svg>
+<div id="map">
+  <div id="world">
+    <svg id="connections" viewBox="0 0 1000 800"></svg>
     <div id="nodes"></div>
   </div>
+</div>
 
-  <section id="detail">
-    <h2>TRICK DETAIL</h2>
-    <p>ノードをクリックすると技の解説が表示されます。</p>
-  </section>
-
-</main>
+<section id="detail">
+  <h2>TRICK DETAIL</h2>
+  <p>ノードをクリックすると技の解説が表示されます。</p>
+</section>
 
 <script>
 const status = document.getElementById("status");
+const map = document.getElementById("map");
+const world = document.getElementById("world");
 
-status.textContent = "JSONを読み込んでいます...";
+let scale = 0.8;
+let offsetX = 0;
+let offsetY = 0;
+
+function updateMap() {
+  world.style.transform =
+    `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+}
+
+function zoomIn() {
+  scale = Math.min(scale + 0.1, 2);
+  updateMap();
+}
+
+function zoomOut() {
+  scale = Math.max(scale - 0.1, 0.3);
+  updateMap();
+}
+
+function resetMap() {
+  scale = 0.8;
+  offsetX = 0;
+  offsetY = 0;
+  updateMap();
+}
+
+let dragging = false;
+let startX = 0;
+let startY = 0;
+
+map.addEventListener("pointerdown", e => {
+  if (e.target.closest(".node")) return;
+
+  dragging = true;
+  startX = e.clientX - offsetX;
+  startY = e.clientY - offsetY;
+  map.setPointerCapture(e.pointerId);
+});
+
+map.addEventListener("pointermove", e => {
+  if (!dragging) return;
+
+  offsetX = e.clientX - startX;
+  offsetY = e.clientY - startY;
+  updateMap();
+});
+
+map.addEventListener("pointerup", () => {
+  dragging = false;
+});
 
 fetch("./skilltree-data.json")
   .then(response => {
-    status.textContent =
-      "JSONファイルへのアクセス結果: " + response.status;
-
     if (!response.ok) {
-      throw new Error(
-        "JSON読み込み失敗。HTTPステータス: " + response.status
-      );
+      throw new Error("JSON読み込み失敗: " + response.status);
     }
-
     return response.json();
   })
   .then(data => {
     status.textContent =
       "JSON読み込み成功！ 技の数: " + data.nodes.length;
 
-    const nodesArea = document.getElementById("nodes");
     const svg = document.getElementById("connections");
+    const nodesArea = document.getElementById("nodes");
 
-    svg.setAttribute("viewBox", "0 0 500 400");
-
-    // 接続線を描画
     data.edges.forEach(edge => {
       const from = data.nodes.find(n => n.id === edge.from);
       const to = data.nodes.find(n => n.id === edge.to);
 
-      if (!from || !to) {
-        console.warn("接続先のノードが見つかりません", edge);
-        return;
-      }
+      if (!from || !to) return;
 
       const line = document.createElementNS(
         "http://www.w3.org/2000/svg",
@@ -190,11 +250,9 @@ fetch("./skilltree-data.json")
       svg.appendChild(line);
     });
 
-    // 技のノードを表示
     data.nodes.forEach(node => {
       const button = document.createElement("button");
       button.className = "node";
-
       button.style.left = node.x + "px";
       button.style.top = node.y + "px";
 
@@ -205,7 +263,6 @@ fetch("./skilltree-data.json")
 
       button.addEventListener("click", () => {
         const detail = document.getElementById("detail");
-
         detail.innerHTML = "";
 
         const title = document.createElement("h2");
@@ -233,12 +290,11 @@ fetch("./skilltree-data.json")
 
       nodesArea.appendChild(button);
     });
+
+    updateMap();
   })
   .catch(error => {
-    status.textContent = "エラー発生: " + error.message;
-
-    document.getElementById("detail").textContent =
-      "読み込みエラーが発生しました。上のステータス表示を確認してください。";
+    status.textContent = "エラー: " + error.message;
   });
 </script>
 
