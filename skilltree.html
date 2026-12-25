@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -38,7 +39,7 @@ main {
   height: 400px;
   margin: 20px auto;
   background: #171d17;
-  border: 1px solid #333;
+  border: 1px solid #444;
   border-radius: 16px;
 }
 
@@ -52,7 +53,7 @@ main {
 line {
   stroke: #8cff42;
   stroke-width: 3;
-  opacity: 0.6;
+  opacity: 0.7;
 }
 
 .node {
@@ -103,6 +104,16 @@ line {
   line-height: 1.7;
 }
 
+#status {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 15px;
+  background: #202620;
+  border-radius: 8px;
+  color: #9cff57;
+  overflow-wrap: anywhere;
+}
+
 </style>
 </head>
 
@@ -114,6 +125,9 @@ line {
 </header>
 
 <main>
+
+  <div id="status">JSON読み込み準備中...</div>
+
   <div id="tree">
     <svg id="connections"></svg>
     <div id="nodes"></div>
@@ -123,29 +137,45 @@ line {
     <h2>TRICK DETAIL</h2>
     <p>ノードをクリックすると技の解説が表示されます。</p>
   </section>
+
 </main>
 
 <script>
-fetch("skilltree-data.json")
+const status = document.getElementById("status");
+
+status.textContent = "JSONを読み込んでいます...";
+
+fetch("./skilltree-data.json")
   .then(response => {
+    status.textContent =
+      "JSONファイルへのアクセス結果: " + response.status;
+
     if (!response.ok) {
-      throw new Error("JSONファイルを読み込めません");
+      throw new Error(
+        "JSON読み込み失敗。HTTPステータス: " + response.status
+      );
     }
+
     return response.json();
   })
   .then(data => {
-    const tree = document.getElementById("tree");
+    status.textContent =
+      "JSON読み込み成功！ 技の数: " + data.nodes.length;
+
     const nodesArea = document.getElementById("nodes");
     const svg = document.getElementById("connections");
 
     svg.setAttribute("viewBox", "0 0 500 400");
 
-    // 技同士を線でつなぐ
+    // 接続線を描画
     data.edges.forEach(edge => {
       const from = data.nodes.find(n => n.id === edge.from);
       const to = data.nodes.find(n => n.id === edge.to);
 
-      if (!from || !to) return;
+      if (!from || !to) {
+        console.warn("接続先のノードが見つかりません", edge);
+        return;
+      }
 
       const line = document.createElementNS(
         "http://www.w3.org/2000/svg",
@@ -174,25 +204,41 @@ fetch("skilltree-data.json")
       `;
 
       button.addEventListener("click", () => {
-        document.getElementById("detail").innerHTML = `
-          <h2>${node.name_jp}</h2>
-          <p>${node.description}</p>
-          <p>LEVEL ${node.level}</p>
-          ${
-            node.video
-              ? <p><a href="${node.video}" target="_blank">動画を見る</a></p>
-              : ""
-          }
-        `;
+        const detail = document.getElementById("detail");
+
+        detail.innerHTML = "";
+
+        const title = document.createElement("h2");
+        title.textContent = node.name_jp;
+
+        const description = document.createElement("p");
+        description.textContent = node.description;
+
+        const level = document.createElement("p");
+        level.textContent = "LEVEL " + node.level;
+
+        detail.appendChild(title);
+        detail.appendChild(description);
+        detail.appendChild(level);
+
+        if (node.video) {
+          const link = document.createElement("a");
+          link.href = node.video;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "動画を見る";
+          detail.appendChild(link);
+        }
       });
 
       nodesArea.appendChild(button);
     });
   })
   .catch(error => {
-    document.getElementById("detail").innerHTML =
-      "<h2>読み込みエラー</h2><p>skilltree-data.jsonを確認してください。</p>";
-    console.error(error);
+    status.textContent = "エラー発生: " + error.message;
+
+    document.getElementById("detail").textContent =
+      "読み込みエラーが発生しました。上のステータス表示を確認してください。";
   });
 </script>
 
