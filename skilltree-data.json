@@ -1,0 +1,46 @@
+{
+  "title": "5ANATOMY Skill Tree",
+  "description": "5A Yo-Yo Trick Progression Map",
+  "nodes": [
+    {
+      "id": "basic_01",
+      "name": "Basic Throw",
+      "name_jp": "ベーシックスロー",
+      "level": 1,
+      "x": 100,
+      "y": 100,
+      "video": "",
+      "description": "5Aの基本となるスロー"
+    },
+    {
+      "id": "basic_02",
+      "name": "Basic Catch",
+      "name_jp": "ベーシックキャッチ",
+      "level": 1,
+      "x": 300,
+      "y": 100,
+      "video": "",
+      "description": "ヨーヨーをキャッチする基本技術"
+    },
+    {
+      "id": "basic_03",
+      "name": "Breakaway",
+      "name_jp": "ブレイクアウェイ",
+      "level": 1,
+      "x": 200,
+      "y": 250,
+      "video": "",
+      "description": "横方向への基本スロー"
+    }
+  ],
+  "edges": [
+    {
+      "from": "basic_01",
+      "to": "basic_02"
+    },
+    {
+      "from": "basic_01",
+      "to": "basic_03"
+    }
+  ]
+}
