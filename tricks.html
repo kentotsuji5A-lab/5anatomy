@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRICK DATABASE | 5ANATOMY</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101114;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  color: #999;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+a {
+  color: #aaff00;
+  text-decoration: none;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+.description {
+  color: #999;
+  line-height: 1.7;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+input, select {
+  background: #1b1c22;
+  color: white;
+  border: 1px solid #444;
+  padding: 14px;
+  font-size: 15px;
+  border-radius: 4px;
+}
+
+input {
+  flex: 1;
+  min-width: 200px;
+}
+
+select {
+  min-width: 150px;
+}
+
+#count {
+  color: #aaff00;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: #1b1c22;
+  border: 1px solid #333;
+  padding: 22px;
+  margin-bottom: 14px;
+  border-radius: 4px;
+}
+
+.card h2 {
+  font-size: 21px;
+  margin: 10px 0;
+}
+
+.english {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.tag {
+  color: #aaff00;
+  background: #292d20;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.level {
+  color: #fff;
+  background: #353535;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.note {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.source {
+  color: #888;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #666;
+  border-top: 1px solid #333;
+}
+
+@media(max-width:600px) {
+  h1 { font-size: 26px; }
+  .card { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">5ANATOMY</div>
+  <div class="subtitle">5A YOYO DATABASE</div>
+</header>
+
+<main>
+
+<a href="index.html">← BACK TO HOME</a>
+
+<h1>TRICK DATABASE</h1>
+
+<p class="description">
+5Aトリックを検索・閲覧するデータベース。<br>
+日本語名・英語名・難易度・カテゴリーからトリックを探せます。
+</p>
+
+<div class="controls">
+  <input id="search" placeholder="トリック名・タグで検索">
+  <select id="level">
+    <option value="">ALL LEVELS</option>
+  </select>
+</div>
+
+<div id="count">データを読み込み中...</div>
+
+<div id="list"></div>
+
+</main>
+
+<footer>
+5ANATOMY — 5A YOYO DATABASE
+</footer>
+
+<script>
+
+const CSV_FILE = "5ANATOMY_tricks_seed.csv";
+
+let tricks = [];
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+
+    if (c === '"') {
+      if (quoted && text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (c === "," && !quoted) {
+      row.push(cell);
+      cell = "";
+    } else if ((c === "\n" || c === "\r") && !quoted) {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell);
+      if (row.some(v => v.trim() !== "")) rows.push(row);
+      row = [];
+      cell = "";
+    } else {
+      cell += c;
+    }
+  }
+
+  if (cell !== "" || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+
+  return rows;
+}
+
+async function loadData() {
+  try {
+    const response = await fetch(CSV_FILE);
+
+    if (!response.ok) {
+      throw new Error("CSVファイルが見つかりません");
+    }
+
+    const text = await response.text();
+    const rows = parseCSV(text);
+
+    const headers = rows.shift().map(h => h.trim());
+
+    tricks = rows.map(row => {
+      const obj = {};
+
+      headers.forEach((header, i) => {
+        obj[header] = (row[i] || "").trim();
+      });
+
+      return obj;
+    }).filter(t => t.name_ja || t.name_en);
+
+    const levels = [...new Set(
+      tricks.map(t => t.rewind_level).filter(Boolean)
+    )];
+
+    levels.sort((a, b) => {
+      const na = parseInt(a.replace(/\D/g, "")) || 0;
+      const nb = parseInt(b.replace(/\D/g, "")) || 0;
+      return na - nb;
+    });
+
+    const select = document.getElementById("level");
+
+    levels.forEach(level => {
+      const option = document.createElement("option");
+      option.value = level;
+      option.textContent = level;
+      select.appendChild(option);
+    });
+
+    render();
+
+  } catch (error) {
+    document.getElementById("count").textContent =
+      "データを読み込めませんでした";
+
+    document.getElementById("list").innerHTML =
+      "<p>CSVファイルの場所と名前を確認してください。<br>" +
+      "ファイル名：" + CSV_FILE + "</p>";
+  }
+}
+
+function render() {
+  const keyword = document.getElementById("search")
+    .value.toLowerCase();
+
+  const selectedLevel = document.getElementById("level").value;
+
+  const filtered = tricks.filter(t => {
+    const text = [
+      t.name_ja,
+      t.name_en,
+      t.tags,
+      t.id,
+      t.alternate_names
+    ].join(" ").toLowerCase();
+
+    return text.includes(keyword) &&
+      (!selectedLevel || t.rewind_level === selectedLevel);
+  });
+
+  document.getElementById("count").textContent =
+    filtered.length + " / " + tricks.length + " TRICKS";
+
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  filtered.forEach(t => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const title = document.createElement("h2");
+    title.textContent = t.name_ja || t.name_en || "Unnamed Trick";
+    card.appendChild(title);
+
+    const english = document.createElement("div");
+    english.className = "english";
+    english.textContent = t.name_en || "";
+    card.appendChild(english);
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+
+    if (t.rewind_level) {
+      const level = document.createElement("span");
+      level.className = "level";
+      level.textContent = t.rewind_level;
+      meta.appendChild(level);
+    }
+
+    if (t.tags) {
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = t.tags;
+      meta.appendChild(tag);
+    }
+
+    card.appendChild(meta);
+
+    if (t.source_notes) {
+      const note = document.createElement("p");
+      note.className = "note";
+      note.textContent = t.source_notes;
+      card.appendChild(note);
+    }
+
+    const source = document.createElement("div");
+    source.className = "source";
+    source.textContent = "ID: " + (t.id || "-") +
+      " / " + (t.status || "未確認");
+    card.appendChild(source);
+
+    if (t.source_url) {
+      const link = document.createElement("a");
+      link.href = t.source_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "REFERENCE ↗";
+      link.style.fontSize = "12px";
+      card.appendChild(link);
+    }
+
+    list.appendChild(card);
+  });
+
+  if (filtered.length === 0) {
+    list.innerHTML = "<p>該当するトリックがありません。</p>";
+  }
+}
+
+document.getElementById("search")
+  .addEventListener("input", render);
+
+document.getElementById("level")
+  .addEventListener("change", render);
+
+loadData();
+
+</script>
+
+</body>
+</html>
