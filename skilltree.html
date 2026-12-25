@@ -3,397 +3,197 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SKILL TREE | 5ANATOMY</title>
+<title>5ANATOMY Skill Tree</title>
 
 <style>
-* { box-sizing: border-box; }
-
 body {
   margin: 0;
-  background: #101114;
-  color: #f5f5f5;
+  background: #101410;
+  color: #eee;
   font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 25px;
+  padding: 24px;
   border-bottom: 1px solid #333;
 }
 
-.logo {
-  font-size: 26px;
-  font-weight: bold;
-  letter-spacing: 3px;
+header h1 {
+  color: #9cff57;
+  margin: 0;
 }
 
-.subtitle {
+header p {
   color: #999;
-  font-size: 12px;
-  margin-top: 8px;
 }
 
 main {
-  max-width: 1200px;
-  margin: auto;
-  padding: 30px 20px;
-}
-
-a {
-  color: #aaff00;
-  text-decoration: none;
-}
-
-h1 {
-  font-size: 32px;
-}
-
-.description {
-  color: #999;
-  line-height: 1.7;
+  padding: 20px;
+  overflow-x: auto;
 }
 
 #tree {
   position: relative;
-  margin-top: 30px;
-  padding: 20px;
-  background: #17181d;
+  width: 500px;
+  height: 400px;
+  margin: 20px auto;
+  background: #171d17;
   border: 1px solid #333;
-  border-radius: 8px;
-  overflow: auto;
+  border-radius: 16px;
 }
 
-.level {
-  margin-bottom: 30px;
+#connections {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
-.level-title {
-  color: #aaff00;
-  font-size: 13px;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-  border-bottom: 1px solid #333;
-  padding-bottom: 10px;
-}
-
-.nodes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
+line {
+  stroke: #8cff42;
+  stroke-width: 3;
+  opacity: 0.6;
 }
 
 .node {
-  background: #24262d;
-  border: 1px solid #4a4d55;
-  border-radius: 10px;
-  min-width: 150px;
-  max-width: 230px;
-  padding: 18px;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 130px;
+  padding: 14px 8px;
+  box-sizing: border-box;
+  background: #252d25;
+  border: 2px solid #8cff42;
+  border-radius: 12px;
+  text-align: center;
   cursor: pointer;
-  transition: 0.2s;
+  color: white;
 }
 
 .node:hover {
-  border-color: #aaff00;
-  box-shadow: 0 0 15px #aaff0030;
-  transform: translateY(-3px);
+  background: #354635;
+  box-shadow: 0 0 15px #8cff42;
 }
 
-.node.selected {
-  border-color: #aaff00;
-  background: #293020;
+.node strong {
+  display: block;
+  font-size: 14px;
 }
 
-.node-id {
-  font-size: 11px;
-  color: #777;
-}
-
-.node-name {
-  font-size: 16px;
-  font-weight: bold;
-  margin: 10px 0;
-}
-
-.node-en {
-  color: #999;
+.node span {
+  display: block;
   font-size: 12px;
-}
-
-.node-tag {
-  color: #aaff00;
-  font-size: 11px;
-  margin-top: 10px;
+  color: #9cff57;
+  margin-top: 5px;
 }
 
 #detail {
-  margin-top: 25px;
-  padding: 25px;
-  background: #1b1c22;
-  border: 1px solid #aaff00;
-  border-radius: 8px;
-  display: none;
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #202620;
+  border-radius: 12px;
+  border-left: 4px solid #9cff57;
 }
 
 #detail h2 {
-  margin-top: 0;
+  color: #9cff57;
 }
 
-.detail-label {
-  color: #aaff00;
-  font-size: 12px;
-  letter-spacing: 2px;
+#detail p {
+  line-height: 1.7;
 }
 
-.detail-text {
-  color: #bbb;
-  line-height: 1.8;
-}
-
-footer {
-  padding: 30px;
-  text-align: center;
-  color: #666;
-  border-top: 1px solid #333;
-}
-
-@media(max-width:600px) {
-  h1 { font-size: 26px; }
-  .node {
-    min-width: 130px;
-    flex: 1;
-  }
-}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">5ANATOMY</div>
-  <div class="subtitle">5A YOYO DATABASE</div>
+  <h1>5ANATOMY</h1>
+  <p>5A Yo-Yo Skill Tree</p>
 </header>
 
 <main>
+  <div id="tree">
+    <svg id="connections"></svg>
+    <div id="nodes"></div>
+  </div>
 
-<a href="index.html">← BACK TO HOME</a>
-
-<h1>SKILL TREE</h1>
-
-<p class="description">
-5Aトリックの世界を探索しよう。<br>
-ノードをクリックするとトリックの詳細を確認できます。
-</p>
-
-<div id="tree">
-  <p>トリックデータを読み込み中...</p>
-</div>
-
-<div id="detail"></div>
-
-<p>
-<a href="tricks.html">TRICK DATABASE →</a>
-</p>
-
+  <section id="detail">
+    <h2>TRICK DETAIL</h2>
+    <p>ノードをクリックすると技の解説が表示されます。</p>
+  </section>
 </main>
 
-<footer>
-5ANATOMY — 5A YOYO DATABASE
-</footer>
-
 <script>
-
-const CSV_FILE = "5ANATOMY_tricks_seed.csv";
-
-let tricks = [];
-
-function parseCSV(text) {
-  const rows = [];
-  let row = [];
-  let cell = "";
-  let quoted = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-
-    if (c === '"') {
-      if (quoted && text[i + 1] === '"') {
-        cell += '"';
-        i++;
-      } else {
-        quoted = !quoted;
-      }
-    } else if (c === "," && !quoted) {
-      row.push(cell);
-      cell = "";
-    } else if ((c === "\n" || c === "\r") && !quoted) {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(cell);
-      if (row.some(v => v.trim() !== "")) rows.push(row);
-      row = [];
-      cell = "";
-    } else {
-      cell += c;
-    }
-  }
-
-  if (cell !== "" || row.length > 0) {
-    row.push(cell);
-    rows.push(row);
-  }
-
-  return rows;
-}
-
-async function loadData() {
-  try {
-    const response = await fetch(CSV_FILE);
-
+fetch("skilltree-data.json")
+  .then(response => {
     if (!response.ok) {
-      throw new Error("CSV not found");
+      throw new Error("JSONファイルを読み込めません");
     }
+    return response.json();
+  })
+  .then(data => {
+    const tree = document.getElementById("tree");
+    const nodesArea = document.getElementById("nodes");
+    const svg = document.getElementById("connections");
 
-    const text = await response.text();
-    const rows = parseCSV(text);
-    const headers = rows.shift().map(h => h.trim());
+    svg.setAttribute("viewBox", "0 0 500 400");
 
-    tricks = rows.map(row => {
-      const obj = {};
+    // 技同士を線でつなぐ
+    data.edges.forEach(edge => {
+      const from = data.nodes.find(n => n.id === edge.from);
+      const to = data.nodes.find(n => n.id === edge.to);
 
-      headers.forEach((header, i) => {
-        obj[header] = (row[i] || "").trim();
+      if (!from || !to) return;
+
+      const line = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "line"
+      );
+
+      line.setAttribute("x1", from.x);
+      line.setAttribute("y1", from.y);
+      line.setAttribute("x2", to.x);
+      line.setAttribute("y2", to.y);
+
+      svg.appendChild(line);
+    });
+
+    // 技のノードを表示
+    data.nodes.forEach(node => {
+      const button = document.createElement("button");
+      button.className = "node";
+
+      button.style.left = node.x + "px";
+      button.style.top = node.y + "px";
+
+      button.innerHTML = `
+        <strong>${node.name}</strong>
+        <span>${node.name_jp}</span>
+      `;
+
+      button.addEventListener("click", () => {
+        document.getElementById("detail").innerHTML = `
+          <h2>${node.name_jp}</h2>
+          <p>${node.description}</p>
+          <p>LEVEL ${node.level}</p>
+          ${
+            node.video
+              ? <p><a href="${node.video}" target="_blank">動画を見る</a></p>
+              : ""
+          }
+        `;
       });
 
-      return obj;
-    }).filter(t => t.name_ja || t.name_en);
-
-    renderTree();
-
-  } catch (error) {
-    document.getElementById("tree").innerHTML =
-      "<p>CSVデータを読み込めませんでした。</p>";
-  }
-}
-
-function renderTree() {
-  const tree = document.getElementById("tree");
-  tree.innerHTML = "";
-
-  const levels = [...new Set(
-    tricks.map(t => t.rewind_level).filter(Boolean)
-  )];
-
-  levels.sort((a, b) => {
-    const na = parseInt(a.replace(/\D/g, "")) || 0;
-    const nb = parseInt(b.replace(/\D/g, "")) || 0;
-    return na - nb;
+      nodesArea.appendChild(button);
+    });
+  })
+  .catch(error => {
+    document.getElementById("detail").innerHTML =
+      "<h2>読み込みエラー</h2><p>skilltree-data.jsonを確認してください。</p>";
+    console.error(error);
   });
-
-  levels.forEach(level => {
-    const section = document.createElement("section");
-    section.className = "level";
-
-    const title = document.createElement("div");
-    title.className = "level-title";
-    title.textContent = level;
-    section.appendChild(title);
-
-    const nodes = document.createElement("div");
-    nodes.className = "nodes";
-
-    tricks.filter(t => t.rewind_level === level)
-      .forEach(t => {
-        const node = document.createElement("div");
-        node.className = "node";
-
-        const id = document.createElement("div");
-        id.className = "node-id";
-        id.textContent = t.id || "";
-        node.appendChild(id);
-
-        const name = document.createElement("div");
-        name.className = "node-name";
-        name.textContent = t.name_ja || t.name_en;
-        node.appendChild(name);
-
-        const en = document.createElement("div");
-        en.className = "node-en";
-        en.textContent = t.name_en || "";
-        node.appendChild(en);
-
-        const tag = document.createElement("div");
-        tag.className = "node-tag";
-        tag.textContent = t.tags || "";
-        node.appendChild(tag);
-
-        node.addEventListener("click", () => {
-          document.querySelectorAll(".node")
-            .forEach(n => n.classList.remove("selected"));
-
-          node.classList.add("selected");
-          showDetail(t);
-        });
-
-        nodes.appendChild(node);
-      });
-
-    section.appendChild(nodes);
-    tree.appendChild(section);
-  });
-}
-
-function showDetail(t) {
-  const detail = document.getElementById("detail");
-  detail.style.display = "block";
-  detail.innerHTML = "";
-
-  const label = document.createElement("div");
-  label.className = "detail-label";
-  label.textContent = "TRICK DETAILS";
-  detail.appendChild(label);
-
-  const title = document.createElement("h2");
-  title.textContent = t.name_ja || t.name_en;
-  detail.appendChild(title);
-
-  const en = document.createElement("p");
-  en.className = "detail-text";
-  en.textContent = t.name_en || "";
-  detail.appendChild(en);
-
-  const level = document.createElement("p");
-  level.className = "detail-text";
-  level.textContent = "Level: " + (t.rewind_level || "-");
-  detail.appendChild(level);
-
-  const tag = document.createElement("p");
-  tag.className = "detail-text";
-  tag.textContent = "Category: " + (t.tags || "-");
-  detail.appendChild(tag);
-
-  if (t.source_notes) {
-    const note = document.createElement("p");
-    note.className = "detail-text";
-    note.textContent = "Notes: " + t.source_notes;
-    detail.appendChild(note);
-  }
-
-  if (t.source_url) {
-    const link = document.createElement("a");
-    link.href = t.source_url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "REFERENCE ↗";
-    detail.appendChild(link);
-  }
-
-  detail.scrollIntoView({
-    behavior: "smooth",
-    block: "nearest"
-  });
-}
-
-loadData();
-
 </script>
 
 </body>
