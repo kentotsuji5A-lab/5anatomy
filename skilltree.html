@@ -414,3 +414,119 @@ $("deleteEdge").onclick=()=>{
 };
 
 $("plus")
+.onclick=()=>zoom(1.2);
+
+$("minus").onclick=()=>zoom(0.8);
+
+$("reset").onclick=()=>{
+  scale=0.65;
+  panX=50;
+  panY=50;
+  transform();
+};
+
+$("fit").onclick=()=>{
+  if(nodes.length===0)return;
+
+  const maxX=Math.max(...nodes.map(n=>n.x));
+  const maxY=Math.max(...nodes.map(n=>n.y));
+
+  scale=Math.min(
+    map.clientWidth/(maxX+350),
+    map.clientHeight/(maxY+150),
+    1
+  );
+
+  panX=30;
+  panY=30;
+  transform();
+};
+
+$("export").onclick=()=>{
+  if(!data){
+    setStatus("データが読み込まれていません。");
+    return;
+  }
+
+  const output={
+    ...data,
+    nodes:nodes,
+    edges:edges,
+    notes:"編集後の配置・接続データ"
+  };
+
+  const blob=new Blob(
+    [JSON.stringify(output,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="5A_skilltree_initial.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+
+  setStatus("JSONを書き出しました。");
+};
+
+$("close").onclick=()=>{
+  $("detail").style.display="none";
+};
+
+$("detailOff").onclick=()=>{
+  $("detail").style.display="none";
+};
+
+map.addEventListener("pointerdown",e=>{
+  if(e.target.closest(".node"))return;
+
+  mapDrag={
+    x:e.clientX,
+    y:e.clientY,
+    px:panX,
+    py:panY
+  };
+
+  map.setPointerCapture(e.pointerId);
+});
+
+map.addEventListener("pointermove",e=>{
+  if(!mapDrag)return;
+
+  panX=mapDrag.px+e.clientX-mapDrag.x;
+  panY=mapDrag.py+e.clientY-mapDrag.y;
+  transform();
+});
+
+map.addEventListener("pointerup",()=>{
+  mapDrag=null;
+});
+
+map.addEventListener("pointercancel",()=>{
+  mapDrag=null;
+});
+
+map.addEventListener("wheel",e=>{
+  e.preventDefault();
+  zoom(e.deltaY<0?1.1:0.9);
+},{passive:false});
+
+window.addEventListener("error",e=>{
+  setStatus("JavaScriptエラー："+e.message);
+});
+
+window.addEventListener("unhandledrejection",e=>{
+  setStatus("処理エラー："+String(e.reason));
+});
+
+loadTree().catch(error=>{
+  setStatus("読み込みエラー："+error.message);
+  console.error(error);
+});
+
+</script>
+</body>
+</html>
