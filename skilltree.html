@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>5ANATOMY | SKILL TREE</title>
-
 <style>
 :root {
   --bg:#101114;
@@ -18,7 +17,7 @@
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;overflow:hidden
+  font-family:Arial,"Noto Sans JP",sans-serif;overflow:hidden
 }
 header{
   height:90px;padding:15px 22px;
@@ -33,30 +32,41 @@ nav a{color:var(--green);text-decoration:none;margin-left:15px;font-size:12px}
   border-bottom:1px solid var(--line);flex-wrap:wrap
 }
 .toolbar button{
-  background:#25262d;color:var(--green);
-  border:1px solid #454750;padding:8px 12px;
-  cursor:pointer;border-radius:5px;font-size:12px
+  background:#25262d;color:var(--green);border:1px solid #454750;
+  padding:8px 12px;cursor:pointer;border-radius:5px;font-size:12px
 }
 .toolbar button:hover{border-color:var(--green)}
 .toolbar button.active{background:#394b1c;border-color:var(--green)}
+#status{
+  font-size:12px;color:var(--muted);padding:7px 12px;
+  min-height:30px;overflow-wrap:anywhere
+}
 #map{
-  width:100%;height:calc(100dvh - 145px);overflow:hidden;
-  position:relative;touch-action:none;
+  width:100%;height:calc(100dvh - 175px);overflow:hidden;
+  position:relative;touch-action:none;cursor:grab;
   background-color:#111216;
   background-image:radial-gradient(#35363d 1px,transparent 1px);
-  background-size:24px 24px;cursor:grab
+  background-size:24px 24px
 }
-#world{position:absolute;width:3500px;height:3500px;transform-origin:0 0}
-#edges{position:absolute;width:3500px;height:3500px;overflow:visible;pointer-events:none}
+#map:active{cursor:grabbing}
+#world{
+  position:absolute;width:3500px;height:3500px;
+  transform-origin:0 0
+}
+#edges{
+  position:absolute;width:3500px;height:3500px;
+  overflow:visible;pointer-events:none
+}
 .edge{
-  stroke:#555a65;stroke-width:3;pointer-events:stroke;cursor:pointer
+  stroke:#555a65;stroke-width:3;fill:none;
+  pointer-events:stroke;cursor:pointer
 }
 .edge.selected{stroke:#ff5555;stroke-width:6}
 .node{
   position:absolute;width:230px;min-height:65px;padding:12px;
-  border-radius:8px;background:#1c1e25;border:1px solid var(--color);
-  box-shadow:0 0 12px #0008;cursor:pointer;user-select:none;
-  touch-action:none
+  border-radius:8px;background:#1c1e25;
+  border:1px solid var(--color);box-shadow:0 0 12px #0008;
+  cursor:pointer;user-select:none;touch-action:none
 }
 .node:hover{box-shadow:0 0 15px var(--color)}
 .node.selected{background:#2a3020;box-shadow:0 0 20px var(--color)}
@@ -69,15 +79,14 @@ nav a{color:var(--green);text-decoration:none;margin-left:15px;font-size:12px}
   border-radius:10px;display:none;z-index:10;box-shadow:0 0 20px #0009
 }
 #detail h2{font-size:18px;color:var(--green)}
-#detail p{font-size:12px;color:#bbb}
+#detail p{font-size:12px;color:#bbb;overflow-wrap:anywhere}
 #close{float:right;background:none;color:#fff;border:none;font-size:20px;cursor:pointer}
-#status{font-size:11px;color:var(--muted);padding:5px 12px}
 @media(max-width:600px){
   header{height:80px;padding:12px}
   .logo{font-size:22px}
   nav{right:10px;top:28px}
   nav a{margin-left:5px;font-size:10px}
-  #map{height:calc(100dvh - 135px)}
+  #map{height:calc(100dvh - 165px)}
   .node{width:190px}
 }
 </style>
@@ -105,11 +114,11 @@ nav a{color:var(--green);text-decoration:none;margin-left:15px;font-size:12px}
   <button id="detailOff">DETAIL OFF</button>
 </div>
 
-<div id="status">LOADING...</div>
+<div id="status">JavaScript起動中...</div>
 
 <div id="map">
   <div id="world">
-    <svg id="edges"></svg>
+    <svg id="edges" viewBox="0 0 3500 3500"></svg>
   </div>
 </div>
 
@@ -121,257 +130,287 @@ nav a{color:var(--green);text-decoration:none;margin-left:15px;font-size:12px}
 </div>
 
 <script>
-const map=document.getElementById("map");
-const world=document.getElementById("world");
-const svg=document.getElementById("edges");
-const status=document.getElementById("status");
+"use strict";
 
-let data,nodes=[],edges=[];
-let scale=.65,panX=50,panY=50;
-let editMode=false,connectMode=false;
-let connectFrom=null,selectedEdge=null;
+const $ = id => document.getElementById(id);
 
-const colors=[
-"#aaff00","#00e5ff","#ff3cac","#ffaa00",
-"#bb88ff","#55ff99","#ff6666","#66aaff",
-"#ffff55","#ff88cc","#88ffee"
+const map = $("map");
+const world = $("world");
+const svg = $("edges");
+const status = $("status");
+
+let data = null;
+let nodes = [];
+let edges = [];
+let scale = 0.65;
+let panX = 50;
+let panY = 50;
+let editMode = false;
+let connectMode = false;
+let connectFrom = null;
+let selectedEdge = null;
+let mapDrag = null;
+
+const colors = [
+  "#aaff00","#00e5ff","#ff3cac","#ffaa00",
+  "#bb88ff","#55ff99","#ff6666","#66aaff",
+  "#ffff55","#ff88cc","#88ffee"
 ];
 
+function setStatus(message){
+  status.textContent = message;
+}
+
 function transform(){
- world.style.transform=`translate(${panX}px,${panY}px) scale(${scale})`;
+  world.style.transform =
+    `translate(${panX}px,${panY}px) scale(${scale})`;
 }
 
 function drawEdges(){
- svg.innerHTML="";
- edges.forEach((edge,index)=>{
-  const a=nodes.find(n=>n.id===edge.from);
-  const b=nodes.find(n=>n.id===edge.to);
-  if(!a||!b)return;
-  const line=document.createElementNS("http://www.w3.org/2000/svg","line");
-  line.setAttribute("x1",a.x+115);
-  line.setAttribute("y1",a.y+32);
-  line.setAttribute("x2",b.x+115);
-  line.setAttribute("y2",b.y+32);
-  line.setAttribute("class","edge"+(selectedEdge===index?" selected":""));
-  line.style.pointerEvents=editMode?"stroke":"none";
-  line.addEventListener("click",e=>{
-   e.stopPropagation();
-   if(editMode){
-    selectedEdge=index;
-    drawEdges();
-    status.textContent="接続線を選択中。DELETE LINEで削除できます。";
-   }
+  svg.innerHTML = "";
+
+  edges.forEach((edge,index)=>{
+    const a = nodes.find(n=>n.id===edge.from);
+    const b = nodes.find(n=>n.id===edge.to);
+    if(!a||!b)return;
+
+    const line = document.createElementNS(
+      "http://www.w3.org/2000/svg","line"
+    );
+
+    line.setAttribute("x1",a.x+115);
+    line.setAttribute("y1",a.y+32);
+    line.setAttribute("x2",b.x+115);
+    line.setAttribute("y2",b.y+32);
+    line.setAttribute("class","edge");
+    line.style.pointerEvents=editMode?"stroke":"none";
+
+    if(selectedEdge===index)line.classList.add("selected");
+
+    line.addEventListener("click",e=>{
+      e.stopPropagation();
+      if(!editMode)return;
+      selectedEdge=index;
+      drawEdges();
+      setStatus("線を選択中。DELETE LINEで削除できます。");
+    });
+
+    svg.appendChild(line);
   });
-  svg.appendChild(line);
- });
 }
 
 function showDetail(node){
- document.getElementById("detailName").textContent=node.name;
- document.getElementById("detailCategory").textContent="系統："+node.category;
- document.getElementById("detailId").textContent="ID："+node.id;
- document.getElementById("detail").style.display="block";
+  $("detailName").textContent=node.name;
+  $("detailCategory").textContent="系統："+node.category;
+  $("detailId").textContent="ID："+node.id;
+  $("detail").style.display="block";
+
+  document.querySelectorAll(".node").forEach(el=>{
+    el.classList.remove("selected");
+  });
+
+  const el=document.getElementById(node.id);
+  if(el)el.classList.add("selected");
 }
 
 function createNode(node,color){
- const el=document.createElement("div");
- el.className="node";
- el.id=node.id;
- el.style.setProperty("--color",color);
- el.style.left=node.x+"px";
- el.style.top=node.y+"px";
-
- const cat=document.createElement("div");
- cat.className="category";
- cat.textContent=node.category;
-
- const name=document.createElement("div");
- name.className="name";
- name.textContent=node.name;
-
- el.append(cat,name);
- world.appendChild(el);
-
- let dragging=false,moved=false;
- let startX,startY,origX,origY;
-
- el.addEventListener("pointerdown",e=>{
-  e.stopPropagation();
-  dragging=true;moved=false;
-  startX=e.clientX;startY=e.clientY;
-  origX=node.x;origY=node.y;
-  el.setPointerCapture(e.pointerId);
- });
-
- el.addEventListener("pointermove",e=>{
-  if(!dragging)return;
-  const dx=(e.clientX-startX)/scale;
-  const dy=(e.clientY-startY)/scale;
-  if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
-  node.x=origX+dx;node.y=origY+dy;
+  const el=document.createElement("div");
+  el.className="node";
+  el.id=node.id;
+  el.style.setProperty("--color",color);
   el.style.left=node.x+"px";
   el.style.top=node.y+"px";
-  drawEdges();
- });
 
- el.addEventListener("pointerup",()=>{
-  dragging=false;
-  if(!moved){
-   if(connectMode){
-    if(!connectFrom){
-     connectFrom=node;
-     el.classList.add("connecting");
-     status.textContent="接続元を選択。次に接続先のノードをクリック。";
-    }else if(connectFrom.id!==node.id){
-     const exists=edges.some(e=>e.from===connectFrom.id&&e.to===node.id);
-     if(!exists){
-      edges.push({from:connectFrom.id,to:node.id,type:"custom"});
-      status.textContent="接続を追加しました。";
-     }else{
-      status.textContent="すでに接続されています。";
-     }
-     document.querySelectorAll(".connecting").forEach(n=>n.classList.remove("connecting"));
-     connectFrom=null;
-     drawEdges();
+  const cat=document.createElement("div");
+  cat.className="category";
+  cat.textContent=node.category;
+
+  const name=document.createElement("div");
+  name.className="name";
+  name.textContent=node.name;
+
+  el.append(cat,name);
+  world.appendChild(el);
+
+  let dragging=false;
+  let moved=false;
+  let startX=0,startY=0,origX=0,origY=0;
+
+  el.addEventListener("pointerdown",e=>{
+    e.stopPropagation();
+    dragging=true;
+    moved=false;
+    startX=e.clientX;
+    startY=e.clientY;
+    origX=node.x;
+    origY=node.y;
+    el.setPointerCapture(e.pointerId);
+  });
+
+  el.addEventListener("pointermove",e=>{
+    if(!dragging||!editMode)return;
+
+    const dx=(e.clientX-startX)/scale;
+    const dy=(e.clientY-startY)/scale;
+
+    if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
+
+    node.x=origX+dx;
+    node.y=origY+dy;
+    el.style.left=node.x+"px";
+    el.style.top=node.y+"px";
+    drawEdges();
+  });
+
+  el.addEventListener("pointerup",()=>{
+    dragging=false;
+
+    if(moved)return;
+
+    if(connectMode){
+      if(!connectFrom){
+        connectFrom=node;
+        el.classList.add("connecting");
+        setStatus("接続元を選択。次に接続先をクリック。");
+      }else if(connectFrom.id!==node.id){
+        const exists=edges.some(e=>
+          e.from===connectFrom.id&&e.to===node.id
+        );
+
+        if(!exists){
+          edges.push({
+            from:connectFrom.id,
+            to:node.id,
+            type:"custom"
+          });
+          setStatus("接続を追加しました。");
+        }else{
+          setStatus("すでに接続されています。");
+        }
+
+        document.querySelectorAll(".connecting").forEach(el=>{
+          el.classList.remove("connecting");
+        });
+        connectFrom=null;
+        drawEdges();
+      }
+    }else{
+      showDetail(node);
     }
-   }else{
-    showDetail(node);
-   }
-  }
- });
+  });
 
- return el;
+  return el;
+}
+
+function validateData(d){
+  if(!d||!Array.isArray(d.categories)||!Array.isArray(d.nodes)){
+    throw new Error("JSONにcategoriesまたはnodesがありません");
+  }
+
+  if(!Array.isArray(d.edges)){
+    throw new Error("JSONにedgesがありません");
+  }
+
+  if(d.nodes.length===0){
+    throw new Error("トリックデータが0件です");
+  }
+
+  for(const n of d.nodes){
+    if(!n.id||!n.name||!n.category){
+      throw new Error("ID・名前・系統が不足したノードがあります");
+    }
+    if(!Number.isFinite(n.x)||!Number.isFinite(n.y)){
+      throw new Error("ノードの座標が数値ではありません："+n.name);
+    }
+  }
 }
 
 async function loadTree(){
- status.textContent="JSONを読み込み中...";
+  setStatus("JSONを読み込み中...");
 
- try {
-  const response=await fetch("./5A_skilltree_initial.json");
+  const url=new URL("5A_skilltree_initial.json",location.href);
+  setStatus("読み込み先："+url.href);
+
+  const response=await fetch(url.href,{
+    cache:"no-store"
+  });
 
   if(!response.ok){
-   throw new Error("JSON取得失敗: HTTP "+response.status);
+    throw new Error("JSON取得失敗 HTTP "+response.status);
   }
 
-  data=await response.json();
+  const json=await response.json();
 
-  status.textContent="データ取得成功。ノード生成中...";
+  validateData(json);
 
+  data=json;
   nodes=data.nodes;
   edges=data.edges;
 
-  nodes.forEach((node,i)=>{
-   const color=colors[
-    data.categories.indexOf(node.category)%colors.length
-   ];
-   createNode(node,color);
+  setStatus("データ取得成功。ノードを生成中...");
+
+  nodes.forEach(node=>{
+    const index=data.categories.indexOf(node.category);
+    const color=colors[(index<0?0:index)%colors.length];
+    createNode(node,color);
   });
 
   drawEdges();
   transform();
 
-  status.textContent=
-   `${nodes.length} TRICKS / ${data.categories.length} CATEGORIES`;
-
- } catch(error) {
-  status.textContent="エラー: "+error.message;
-  console.error(error);
- }
+  setStatus(
+    nodes.length+" TRICKS / "+
+    data.categories.length+" CATEGORIES / "+
+    edges.length+" CONNECTIONS"
+  );
 }
- if(!response.ok)throw new Error("JSON読み込みエラー");
- data=await response.json();
- nodes=data.nodes;
- edges=data.edges;
- nodes.forEach((node,i)=>{
-  const color=colors[data.categories.indexOf(node.category)%colors.length];
-  createNode(node,color);
- });
- drawEdges();
- transform();
- status.textContent=`${nodes.length} TRICKS / ${data.categories.length} CATEGORIES`;
-}
-
-document.getElementById("edit").onclick=()=>{
- editMode=!editMode;
- document.getElementById("edit").textContent="EDIT MODE: "+(editMode?"ON":"OFF");
- document.getElementById("edit").classList.toggle("active",editMode);
- status.textContent=editMode?"編集モード。ノード移動・接続編集ができます。":"通常モード";
-};
-
-document.getElementById("connect").onclick=()=>{
- if(!editMode){
-  status.textContent="先にEDIT MODEをONにしてください。";
-  return;
- }
- connectMode=!connectMode;
- connectFrom=null;
- document.querySelectorAll(".connecting").forEach(n=>n.classList.remove("connecting"));
- status.textContent=connectMode?"接続モード。接続元と接続先を順番にクリック。":"接続モード終了";
-};
-
-document.getElementById("deleteEdge").onclick=()=>{
- if(!editMode)return;
- if(selectedEdge===null){
-  status.textContent="削除したい線をクリックして選択してください。";
-  return;
- }
- edges.splice(selectedEdge,1);
- selectedEdge=null;
- drawEdges();
- status.textContent="接続線を削除しました。";
-};
 
 function zoom(factor){
- scale=Math.min(2.5,Math.max(.2,scale*factor));
- transform();
+  scale=Math.min(2.5,Math.max(0.2,scale*factor));
+  transform();
 }
-document.getElementById("plus").onclick=()=>zoom(1.2);
-document.getElementById("minus").onclick=()=>zoom(.8);
 
-document.getElementById("reset").onclick=()=>{
- scale=.65;panX=50;panY=50;transform();
+$("edit").onclick=()=>{
+  editMode=!editMode;
+  $("edit").textContent="EDIT MODE: "+(editMode?"ON":"OFF");
+  $("edit").classList.toggle("active",editMode);
+  setStatus(editMode?"編集モードON。ノード移動ができます。":"編集モードOFF");
 };
 
-document.getElementById("fit").onclick=()=>{
- const maxX=Math.max(...nodes.map(n=>n.x));
- const maxY=Math.max(...nodes.map(n=>n.y));
- scale=Math.min(map.clientWidth/(maxX+350),map.clientHeight/(maxY+150),1);
- panX=30;panY=30;transform();
+$("connect").onclick=()=>{
+  if(!editMode){
+    setStatus("先にEDIT MODEをONにしてください。");
+    return;
+  }
+
+  connectMode=!connectMode;
+  connectFrom=null;
+
+  document.querySelectorAll(".connecting").forEach(el=>{
+    el.classList.remove("connecting");
+  });
+
+  setStatus(connectMode?
+    "接続モードON。接続元と接続先を順番にクリック。":
+    "接続モードOFF"
+  );
 };
 
-document.getElementById("export").onclick=()=>{
- const output={
-  ...data,
-  nodes:nodes,
-  edges:edges,
-  notes:"編集後の配置・接続データ"
- };
- const blob=new Blob([JSON.stringify(output,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="5A_skilltree_initial.json";
- a.click();
- URL.revokeObjectURL(url);
- status.textContent="JSONを書き出しました。GitHubにアップロードして保存できます。";
+$("deleteEdge").onclick=()=>{
+  if(!editMode){
+    setStatus("先にEDIT MODEをONにしてください。");
+    return;
+  }
+
+  if(selectedEdge===null){
+    setStatus("削除する線をクリックして選択してください。");
+    return;
+  }
+
+  edges.splice(selectedEdge,1);
+  selectedEdge=null;
+  drawEdges();
+  setStatus("接続線を削除しました。");
 };
 
-document.getElementById("close").onclick=()=>document.getElementById("detail").style.display="none";
-document.getElementById("detailOff").onclick=()=>document.getElementById("detail").style.display="none";
-
-let mapDrag=null;
-map.addEventListener("pointerdown",e=>{
- if(e.target.closest(".node"))return;
- mapDrag={x:e.clientX,y:e.clientY,px:panX,py:panY};
- map.setPointerCapture(e.pointerId);
-});
-map.addEventListener("pointermove",e=>{
- if(!mapDrag)return;
- panX=mapDrag.px+e.clientX-mapDrag.x;
- panY=mapDrag.py+e.clientY-mapDrag.y;
- transform();
-});
-map.addEventListener("pointerup",()=>mapDrag=null);
-
-map.addEventListener("wheel",e=>{
- e.preventDefau
+$("plus")
