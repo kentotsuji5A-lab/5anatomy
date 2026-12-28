@@ -4,14 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5ANATOMY | 5A SKILL TREE</title>
+<title>5ANATOMY | SKILL TREE</title>
 
 <style>
 :root {
   --bg: #101114;
-  --panel: #17181d;
+  --panel: #1b1c22;
   --green: #aaff00;
-  --text: #f2f2f2;
+  --text: #f5f5f5;
   --muted: #999;
   --line: #34363d;
 }
@@ -22,127 +22,174 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Arial, "Noto Sans JP", sans-serif;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
 }
 
 header {
-  padding: 22px;
+  height: 90px;
+  padding: 15px 22px;
   border-bottom: 1px solid var(--line);
 }
 
 .logo {
   color: var(--green);
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 900;
   letter-spacing: 3px;
 }
 
 .subtitle {
-  font-size: 12px;
   color: var(--muted);
+  font-size: 11px;
   letter-spacing: 2px;
 }
 
 nav {
-  margin-top: 18px;
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
+  position: absolute;
+  right: 20px;
+  top: 30px;
 }
 
 nav a {
   color: var(--green);
   text-decoration: none;
-  font-size: 13px;
+  margin-left: 15px;
+  font-size: 12px;
 }
 
-h1 {
-  font-size: 24px;
-  padding: 20px;
-  margin: 0;
-}
-
-#info {
-  padding: 0 20px 20px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-#tree {
-  padding: 20px;
-}
-
-.category {
-  margin-bottom: 24px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 18px;
-}
-
-.category h2 {
-  color: var(--green);
-  font-size: 17px;
-  margin: 0 0 16px;
-}
-
-.nodes {
+.toolbar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
+  padding: 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.toolbar button {
+  background: #25262d;
+  color: var(--green);
+  border: 1px solid #454750;
+  padding: 8px 14px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.toolbar button:hover {
+  border-color: var(--green);
+}
+
+#map {
+  width: 100%;
+  height: calc(100dvh - 145px);
+  overflow: hidden;
+  position: relative;
+  touch-action: none;
+  background-color: #111216;
+  background-image:
+    radial-gradient(#35363d 1px, transparent 1px);
+  background-size: 24px 24px;
+  cursor: grab;
+}
+
+#map:active { cursor: grabbing; }
+
+#world {
+  position: absolute;
+  width: 3500px;
+  height: 3500px;
+  transform-origin: 0 0;
+}
+
+#edges {
+  position: absolute;
+  width: 3500px;
+  height: 3500px;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .node {
-  background: #22242b;
-  border: 1px solid #444750;
-  color: var(--text);
-  padding: 12px 16px;
+  position: absolute;
+  width: 230px;
+  min-height: 65px;
+  padding: 12px;
   border-radius: 8px;
+  background: #1c1e25;
+  border: 1px solid var(--color);
+  box-shadow: 0 0 12px #0008;
   cursor: pointer;
-  font-size: 13px;
-  transition: .2s;
+  user-select: none;
+  touch-action: none;
 }
 
 .node:hover {
-  border-color: var(--green);
-  color: var(--green);
-  transform: translateY(-2px);
+  box-shadow: 0 0 15px var(--color);
 }
 
-.node.active {
-  border-color: var(--green);
-  background: #29351b;
-  color: var(--green);
+.node.selected {
+  background: #2a3020;
+  box-shadow: 0 0 20px var(--color);
+}
+
+.node .category {
+  font-size: 10px;
+  color: var(--color);
+  margin-bottom: 7px;
+}
+
+.node .name {
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.5;
 }
 
 #detail {
-  margin: 20px;
-  padding: 22px;
-  background: var(--panel);
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  width: min(320px, 90%);
+  padding: 20px;
+  background: #202127;
   border: 1px solid var(--green);
   border-radius: 10px;
   display: none;
+  z-index: 10;
+  box-shadow: 0 0 20px #0009;
 }
 
 #detail h2 {
+  font-size: 18px;
   color: var(--green);
-  margin-top: 0;
 }
 
-footer {
-  padding: 30px 20px;
-  text-align: center;
-  color: var(--muted);
+#detail p {
   font-size: 12px;
-  border-top: 1px solid var(--line);
+  color: #bbb;
 }
 
-@media (max-width: 600px) {
-  header { padding: 16px; }
-  h1 { font-size: 20px; }
-  #tree { padding: 12px; }
-  .category { padding: 14px; }
-  .node { padding: 11px 13px; }
+#close {
+  float: right;
+  background: none;
+  color: #fff;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#status {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 5px 12px;
+}
+
+@media(max-width:600px) {
+  header { height: 80px; padding: 12px; }
+  .logo { font-size: 22px; }
+  nav { right: 10px; top: 28px; }
+  nav a { margin-left: 5px; font-size: 10px; }
+  #map { height: calc(100dvh - 135px); }
+  .node { width: 190px; }
 }
 </style>
 </head>
@@ -151,91 +198,266 @@ footer {
 
 <header>
   <div class="logo">5ANATOMY</div>
-  <div class="subtitle">5A YOYO DATABASE</div>
-
+  <div class="subtitle">5A TRICK SKILL TREE</div>
   <nav>
     <a href="index.html">HOME</a>
-    <a href="tricks.html">TRICK DATABASE</a>
+    <a href="tricks.html">DATABASE</a>
   </nav>
 </header>
 
-<h1>5A SKILL TREE</h1>
-
-<div id="info">5A TRICK PROGRESSION / SKILL MAP</div>
-
-<div id="tree">Loading skill tree...</div>
-
-<div id="detail">
-  <h2 id="detail-name"></h2>
-  <p id="detail-category"></p>
-  <p id="detail-id"></p>
-  <p>このトリックの習得ルートは今後編集できます。</p>
+<div class="toolbar">
+  <button id="plus">＋</button>
+  <button id="minus">－</button>
+  <button id="reset">RESET</button>
+  <button id="fit">FIT ALL</button>
+  <button id="closeDetail">DETAIL OFF</button>
 </div>
 
-<footer>
-  5ANATOMY / 5A YOYO DATABASE
-</footer>
+<div id="status">LOADING...</div>
+
+<div id="map">
+  <div id="world">
+    <svg id="edges"></svg>
+  </div>
+</div>
+
+<div id="detail">
+  <button id="close">×</button>
+  <h2 id="detailName"></h2>
+  <p id="detailCategory"></p>
+  <p id="detailId"></p>
+  <p>トリックの習得ルートは今後編集できます。</p>
+</div>
 
 <script>
-async function loadTree() {
-  const response = await fetch("5A_skilltree_initial.json");
-  if (!response.ok) {
-    throw new Error("JSONファイルを読み込めませんでした");
-  }
+const map = document.getElementById("map");
+const world = document.getElementById("world");
+const svg = document.getElementById("edges");
+const status = document.getElementById("status");
 
-  const data = await response.json();
-  const tree = document.getElementById("tree");
-  tree.innerHTML = "";
+let nodes = [];
+let edges = [];
+let scale = 0.65;
+let panX = 50;
+let panY = 50;
 
-  data.categories.forEach(category => {
-    const section = document.createElement("section");
-    section.className = "category";
+const colors = [
+  "#aaff00",
+  "#00e5ff",
+  "#ff3cac",
+  "#ffaa00",
+  "#bb88ff",
+  "#55ff99",
+  "#ff6666",
+  "#66aaff",
+  "#ffff55",
+  "#ff88cc",
+  "#88ffee"
+];
 
-    const title = document.createElement("h2");
-    title.textContent = category;
+function updateTransform() {
+  world.style.transform =
+    `translate(${panX}px,${panY}px) scale(${scale})`;
+}
 
-    const nodes = document.createElement("div");
-    nodes.className = "nodes";
+function drawEdges() {
+  svg.innerHTML = "";
 
-    data.nodes
-      .filter(node => node.category === category)
-      .forEach(node => {
-        const button = document.createElement("button");
-        button.className = "node";
-        button.textContent = node.name;
+  edges.forEach(edge => {
+    const a = nodes.find(n => n.id === edge.from);
+    const b = nodes.find(n => n.id === edge.to);
 
-        button.addEventListener("click", () => {
-          document.querySelectorAll(".node.active")
-            .forEach(el => el.classList.remove("active"));
+    if (!a || !b) return;
 
-          button.classList.add("active");
+    const x1 = a.x + 115;
+    const y1 = a.y + 32;
+    const x2 = b.x + 115;
+    const y2 = b.y + 32;
 
-          document.getElementById("detail-name").textContent =
-            node.name;
+    const line = document.createElementNS(
+      "http://www.w3.org/2000/svg", "line"
+    );
 
-          document.getElementById("detail-category").textContent =
-            "系統：" + node.category;
+    line.setAttribute("x1", x1);
+    line.setAttribute("y1", y1);
+    line.setAttribute("x2", x2);
+    line.setAttribute("y2", y2);
+    line.setAttribute("stroke", "#555a65");
+    line.setAttribute("stroke-width", "3");
 
-          document.getElementById("detail-id").textContent =
-            "ID：" + node.id;
-
-          document.getElementById("detail").style.display = "block";
-          document.getElementById("detail")
-            .scrollIntoView({ behavior: "smooth", block: "nearest" });
-        });
-
-        nodes.appendChild(button);
-      });
-
-    section.appendChild(title);
-    section.appendChild(nodes);
-    tree.appendChild(section);
+    svg.appendChild(line);
   });
 }
 
+function showDetail(node) {
+  document.getElementById("detailName").textContent = node.name;
+  document.getElementById("detailCategory").textContent =
+    "系統：" + node.category;
+  document.getElementById("detailId").textContent =
+    "ID：" + node.id;
+
+  document.getElementById("detail").style.display = "block";
+
+  document.querySelectorAll(".node").forEach(el => {
+    el.classList.remove("selected");
+  });
+
+  document.getElementById(node.id).classList.add("selected");
+}
+
+function createNode(node, color) {
+  const el = document.createElement("div");
+  el.className = "node";
+  el.id = node.id;
+  el.style.setProperty("--color", color);
+  el.style.left = node.x + "px";
+  el.style.top = node.y + "px";
+
+  const cat = document.createElement("div");
+  cat.className = "category";
+  cat.textContent = node.category;
+
+  const name = document.createElement("div");
+  name.className = "name";
+  name.textContent = node.name;
+
+  el.appendChild(cat);
+  el.appendChild(name);
+
+  world.appendChild(el);
+
+  let dragging = false;
+  let moved = false;
+  let startX, startY, originalX, originalY;
+
+  el.addEventListener("pointerdown", e => {
+    e.stopPropagation();
+
+    dragging = true;
+    moved = false;
+
+    startX = e.clientX;
+    startY = e.clientY;
+    originalX = node.x;
+    originalY = node.y;
+
+    el.setPointerCapture(e.pointerId);
+  });
+
+  el.addEventListener("pointermove", e => {
+    if (!dragging) return;
+
+    const dx = (e.clientX - startX) / scale;
+    const dy = (e.clientY - startY) / scale;
+
+    if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+
+    node.x = originalX + dx;
+    node.y = originalY + dy;
+
+    el.style.left = node.x + "px";
+    el.style.top = node.y + "px";
+
+    drawEdges();
+  });
+
+  el.addEventListener("pointerup", () => {
+    dragging = false;
+    if (!moved) showDetail(node);
+  });
+
+  return el;
+}
+
+async function loadTree() {
+  const response = await fetch("5A_skilltree_initial.json");
+
+  if (!response.ok) {
+    throw new Error("JSONファイルを読み込めません");
+  }
+
+  const data = await response.json();
+
+  nodes = data.nodes;
+  edges = data.edges;
+
+  nodes.forEach(node => {
+    const index = data.categories.indexOf(node.category);
+    createNode(node, colors[index % colors.length]);
+  });
+
+  drawEdges();
+  updateTransform();
+
+  status.textContent =
+    `${nodes.length} TRICKS / ${data.categories.length} CATEGORIES`;
+}
+
+map.addEventListener("pointerdown", e => {
+  if (e.target.closest(".node")) return;
+
+  const startX = e.clientX;
+  const startY = e.clientY;
+  const initialPanX = panX;
+  const initialPanY = panY;
+
+  map.setPointerCapture(e.pointerId);
+
+  function move(ev) {
+    panX = initialPanX + ev.clientX - startX;
+    panY = initialPanY + ev.clientY - startY;
+    updateTransform();
+  }
+
+  function end() {
+    map.removeEventListener("pointermove", move);
+    map.removeEventListener("pointerup", end);
+  }
+
+  map.addEventListener("pointermove", move);
+  map.addEventListener("pointerup", end);
+});
+
+function zoom(factor) {
+  scale = Math.min(2.5, Math.max(0.2, scale * factor));
+  updateTransform();
+}
+
+document.getElementById("plus").onclick = () => zoom(1.2);
+document.getElementById("minus").onclick = () => zoom(0.8);
+
+document.getElementById("reset").onclick = () => {
+  scale = 0.65;
+  panX = 50;
+  panY = 50;
+  updateTransform();
+};
+
+document.getElementById("fit").onclick = () => {
+  const maxX = Math.max(...nodes.map(n => n.x));
+  const maxY = Math.max(...nodes.map(n => n.y));
+
+  scale = Math.min(
+    map.clientWidth / (maxX + 350),
+    map.clientHeight / (maxY + 150),
+    1
+  );
+
+  panX = 30;
+  panY = 30;
+  updateTransform();
+};
+
+document.getElementById("close").onclick = () => {
+  document.getElementById("detail").style.display = "none";
+};
+
+document.getElementById("closeDetail").onclick = () => {
+  document.getElementById("detail").style.display = "none";
+};
+
 loadTree().catch(error => {
-  document.getElementById("tree").textContent =
-    "読み込みエラー：" + error.message;
+  status.textContent = error.message;
 });
 </script>
 
