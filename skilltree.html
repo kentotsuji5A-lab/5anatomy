@@ -4,298 +4,239 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5ANATOMY Skill Tree</title>
+<title>5ANATOMY | 5A SKILL TREE</title>
 
 <style>
+:root {
+  --bg: #101114;
+  --panel: #17181d;
+  --green: #aaff00;
+  --text: #f2f2f2;
+  --muted: #999;
+  --line: #34363d;
+}
+
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  background: #101410;
-  color: #eee;
-  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, "Noto Sans JP", sans-serif;
 }
 
 header {
-  padding: 24px;
-  border-bottom: 1px solid #333;
+  padding: 22px;
+  border-bottom: 1px solid var(--line);
 }
 
-header h1 {
-  color: #9cff57;
+.logo {
+  color: var(--green);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+nav {
+  margin-top: 18px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--green);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: 24px;
+  padding: 20px;
   margin: 0;
 }
 
-header p {
-  color: #999;
+#info {
+  padding: 0 20px 20px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
-#status {
-  margin: 15px;
-  padding: 12px;
-  color: #9cff57;
-  background: #202620;
-  border-radius: 8px;
+#tree {
+  padding: 20px;
 }
 
-#map {
-  width: 100%;
-  height: 65vh;
-  min-height: 400px;
-  overflow: hidden;
-  background: #171d17;
-  border: 1px solid #444;
-  border-radius: 12px;
-  position: relative;
-  cursor: grab;
-  touch-action: none;
+.category {
+  margin-bottom: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
 }
 
-#map:active {
-  cursor: grabbing;
+.category h2 {
+  color: var(--green);
+  font-size: 17px;
+  margin: 0 0 16px;
 }
 
-#world {
-  position: absolute;
-  width: 1000px;
-  height: 800px;
-  transform-origin: 0 0;
-}
-
-#connections {
-  position: absolute;
-  width: 1000px;
-  height: 800px;
-  pointer-events: none;
-}
-
-line {
-  stroke: #8cff42;
-  stroke-width: 3;
-  opacity: 0.6;
+.nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .node {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  width: 150px;
-  padding: 14px 8px;
-  box-sizing: border-box;
-  background: #252d25;
-  border: 2px solid #8cff42;
-  border-radius: 12px;
-  text-align: center;
+  background: #22242b;
+  border: 1px solid #444750;
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 8px;
   cursor: pointer;
-  color: white;
+  font-size: 13px;
+  transition: .2s;
 }
 
 .node:hover {
-  background: #354635;
-  box-shadow: 0 0 15px #8cff42;
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-2px);
 }
 
-.node strong {
-  display: block;
-  font-size: 14px;
-}
-
-.node span {
-  display: block;
-  font-size: 12px;
-  color: #9cff57;
-  margin-top: 5px;
-}
-
-.controls {
-  display: flex;
-  gap: 10px;
-  padding: 15px;
-}
-
-.controls button {
-  padding: 10px 18px;
-  background: #252d25;
-  color: #9cff57;
-  border: 1px solid #8cff42;
-  border-radius: 8px;
-  cursor: pointer;
+.node.active {
+  border-color: var(--green);
+  background: #29351b;
+  color: var(--green);
 }
 
 #detail {
-  margin: 20px 15px;
-  padding: 20px;
-  background: #202620;
-  border-radius: 12px;
-  border-left: 4px solid #9cff57;
+  margin: 20px;
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  display: none;
 }
 
 #detail h2 {
-  color: #9cff57;
+  color: var(--green);
+  margin-top: 0;
 }
 
+footer {
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  header { padding: 16px; }
+  h1 { font-size: 20px; }
+  #tree { padding: 12px; }
+  .category { padding: 14px; }
+  .node { padding: 11px 13px; }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>5ANATOMY</h1>
-  <p>5A Yo-Yo Skill Tree</p>
+  <div class="logo">5ANATOMY</div>
+  <div class="subtitle">5A YOYO DATABASE</div>
+
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="tricks.html">TRICK DATABASE</a>
+  </nav>
 </header>
 
-<div id="status">JSON読み込み中...</div>
+<h1>5A SKILL TREE</h1>
 
-<div class="controls">
-  <button onclick="zoomIn()">＋ 拡大</button>
-  <button onclick="zoomOut()">－ 縮小</button>
-  <button onclick="resetMap()">リセット</button>
+<div id="info">5A TRICK PROGRESSION / SKILL MAP</div>
+
+<div id="tree">Loading skill tree...</div>
+
+<div id="detail">
+  <h2 id="detail-name"></h2>
+  <p id="detail-category"></p>
+  <p id="detail-id"></p>
+  <p>このトリックの習得ルートは今後編集できます。</p>
 </div>
 
-<div id="map">
-  <div id="world">
-    <svg id="connections" viewBox="0 0 1000 800"></svg>
-    <div id="nodes"></div>
-  </div>
-</div>
-
-<section id="detail">
-  <h2>TRICK DETAIL</h2>
-  <p>ノードをクリックすると技の解説が表示されます。</p>
-</section>
+<footer>
+  5ANATOMY / 5A YOYO DATABASE
+</footer>
 
 <script>
-const status = document.getElementById("status");
-const map = document.getElementById("map");
-const world = document.getElementById("world");
+async function loadTree() {
+  const response = await fetch("5A_skilltree_initial.json");
+  if (!response.ok) {
+    throw new Error("JSONファイルを読み込めませんでした");
+  }
 
-let scale = 0.8;
-let offsetX = 0;
-let offsetY = 0;
+  const data = await response.json();
+  const tree = document.getElementById("tree");
+  tree.innerHTML = "";
 
-function updateMap() {
-  world.style.transform =
-    `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
-}
+  data.categories.forEach(category => {
+    const section = document.createElement("section");
+    section.className = "category";
 
-function zoomIn() {
-  scale = Math.min(scale + 0.1, 2);
-  updateMap();
-}
+    const title = document.createElement("h2");
+    title.textContent = category;
 
-function zoomOut() {
-  scale = Math.max(scale - 0.1, 0.3);
-  updateMap();
-}
+    const nodes = document.createElement("div");
+    nodes.className = "nodes";
 
-function resetMap() {
-  scale = 0.8;
-  offsetX = 0;
-  offsetY = 0;
-  updateMap();
-}
+    data.nodes
+      .filter(node => node.category === category)
+      .forEach(node => {
+        const button = document.createElement("button");
+        button.className = "node";
+        button.textContent = node.name;
 
-let dragging = false;
-let startX = 0;
-let startY = 0;
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".node.active")
+            .forEach(el => el.classList.remove("active"));
 
-map.addEventListener("pointerdown", e => {
-  if (e.target.closest(".node")) return;
+          button.classList.add("active");
 
-  dragging = true;
-  startX = e.clientX - offsetX;
-  startY = e.clientY - offsetY;
-  map.setPointerCapture(e.pointerId);
-});
+          document.getElementById("detail-name").textContent =
+            node.name;
 
-map.addEventListener("pointermove", e => {
-  if (!dragging) return;
+          document.getElementById("detail-category").textContent =
+            "系統：" + node.category;
 
-  offsetX = e.clientX - startX;
-  offsetY = e.clientY - startY;
-  updateMap();
-});
+          document.getElementById("detail-id").textContent =
+            "ID：" + node.id;
 
-map.addEventListener("pointerup", () => {
-  dragging = false;
-});
+          document.getElementById("detail").style.display = "block";
+          document.getElementById("detail")
+            .scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
 
-fetch("./skilltree-data.json")
-  .then(response => {
-    if (!response.ok) {
-      throw new Error("JSON読み込み失敗: " + response.status);
-    }
-    return response.json();
-  })
-  .then(data => {
-    status.textContent =
-      "JSON読み込み成功！ 技の数: " + data.nodes.length;
-
-    const svg = document.getElementById("connections");
-    const nodesArea = document.getElementById("nodes");
-
-    data.edges.forEach(edge => {
-      const from = data.nodes.find(n => n.id === edge.from);
-      const to = data.nodes.find(n => n.id === edge.to);
-
-      if (!from || !to) return;
-
-      const line = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "line"
-      );
-
-      line.setAttribute("x1", from.x);
-      line.setAttribute("y1", from.y);
-      line.setAttribute("x2", to.x);
-      line.setAttribute("y2", to.y);
-
-      svg.appendChild(line);
-    });
-
-    data.nodes.forEach(node => {
-      const button = document.createElement("button");
-      button.className = "node";
-      button.style.left = node.x + "px";
-      button.style.top = node.y + "px";
-
-      button.innerHTML = `
-        <strong>${node.name}</strong>
-        <span>${node.name_jp}</span>
-      `;
-
-      button.addEventListener("click", () => {
-        const detail = document.getElementById("detail");
-        detail.innerHTML = "";
-
-        const title = document.createElement("h2");
-        title.textContent = node.name_jp;
-
-        const description = document.createElement("p");
-        description.textContent = node.description;
-
-        const level = document.createElement("p");
-        level.textContent = "LEVEL " + node.level;
-
-        detail.appendChild(title);
-        detail.appendChild(description);
-        detail.appendChild(level);
-
-        if (node.video) {
-          const link = document.createElement("a");
-          link.href = node.video;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "動画を見る";
-          detail.appendChild(link);
-        }
+        nodes.appendChild(button);
       });
 
-      nodesArea.appendChild(button);
-    });
-
-    updateMap();
-  })
-  .catch(error => {
-    status.textContent = "エラー: " + error.message;
+    section.appendChild(title);
+    section.appendChild(nodes);
+    tree.appendChild(section);
   });
+}
+
+loadTree().catch(error => {
+  document.getElementById("tree").textContent =
+    "読み込みエラー：" + error.message;
+});
 </script>
 
 </body>
