@@ -617,7 +617,7 @@ function beginPinch(){
     distance:Math.max(1,distanceBetween(pts[0],pts[1])),
     scale:scale,
     worldX:(mid.x-map.getBoundingClientRect().left-panX)/scale,
-        worldY:(mid.y-map.getBoundingClientRect().top-panY)/scale,
+    worldY:(mid.y-map.getBoundingClientRect().top-panY)/scale,
     midX:mid.x-map.getBoundingClientRect().left,
     midY:mid.y-map.getBoundingClientRect().top
   };
