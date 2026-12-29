@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "5Aトリック スキルツリー初期案",
-  "notes": "編集後の配置・接続データ",
+  "notes": "編集後の配置・接続データ\nHow To動画: REWIND公式5Aトリックリストで技名が明確に一致するものに howto_url を追加。未掲載・判別困難な技は空欄のまま。",
   "categories": [
     "ベーシックトリック（5A基礎トリック）",
     "ジャンプ系",
@@ -22,7 +22,8 @@
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B3",
       "x": 1.3724174634373298,
-      "y": -144.97003908896235
+      "y": -144.97003908896235,
+      "howto_url": "https://www.youtube.com/watch?v=LIp7pwlsKGQ"
     },
     {
       "id": "trick-002",
@@ -30,7 +31,8 @@
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B4",
       "x": -282.1118426909332,
-      "y": 91.68104917591343
+      "y": 91.68104917591343,
+      "howto_url": "https://www.youtube.com/watch?v=2DSZeYJs3zw"
     },
     {
       "id": "trick-003",
@@ -38,7 +40,8 @@
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B5",
       "x": 21.98274098890389,
-      "y": 95.4311343962113
+      "y": 95.4311343962113,
+      "howto_url": "https://www.youtube.com/watch?v=CkNb6oOHMRw"
     },
     {
       "id": "trick-004",
@@ -46,7 +49,8 @@
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B6",
       "x": -188.07456179395547,
-      "y": 264.0517770332883
+      "y": 264.0517770332883,
+      "howto_url": "https://www.youtube.com/watch?v=djAWoIq_Tq0"
     },
     {
       "id": "trick-005",
@@ -54,7 +58,8 @@
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B7",
       "x": 0,
-      "y": 440
+      "y": 440,
+      "howto_url": "https://www.youtube.com/watch?v=_0VEPFTzVcI"
     },
     {
       "id": "trick-006",
@@ -62,7 +67,8 @@
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B8",
       "x": 0,
-      "y": 550
+      "y": 550,
+      "howto_url": "https://www.youtube.com/watch?v=djAWoIq_Tq0"
     },
     {
       "id": "trick-007",
@@ -70,7 +76,8 @@
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B9",
       "x": 0,
-      "y": 660
+      "y": 660,
+      "howto_url": "https://www.youtube.com/watch?v=Zfyor3Ba8JQ"
     },
     {
       "id": "trick-008",
@@ -78,7 +85,8 @@
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B10",
       "x": 0,
-      "y": 770
+      "y": 770,
+      "howto_url": "https://www.youtube.com/watch?v=j0jSijPGopw"
     },
     {
       "id": "trick-009",
@@ -86,7 +94,8 @@
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B11",
       "x": 0,
-      "y": 880
+      "y": 880,
+      "howto_url": "https://www.youtube.com/watch?v=p_JSJ-4bqgE"
     },
     {
       "id": "trick-010",
@@ -94,7 +103,8 @@
       "category": "ジャンプ系",
       "source_cell": "B17",
       "x": 342.21392100032307,
-      "y": -32.52908440772461
+      "y": -32.52908440772461,
+      "howto_url": "https://www.youtube.com/watch?v=70oJmqjY9Mc"
     },
     {
       "id": "trick-011",
@@ -102,7 +112,8 @@
       "category": "ジャンプ系",
       "source_cell": "B18",
       "x": 320,
-      "y": 110
+      "y": 110,
+      "howto_url": "https://www.youtube.com/watch?v=vkt-_NBnZ88"
     },
     {
       "id": "trick-012",
@@ -110,7 +121,8 @@
       "category": "ジャンプ系",
       "source_cell": "B19",
       "x": 320,
-      "y": 220
+      "y": 220,
+      "howto_url": "https://www.youtube.com/watch?v=lJGRvtxKPHI"
     },
     {
       "id": "trick-013",
@@ -118,7 +130,8 @@
       "category": "ジャンプ系",
       "source_cell": "B20",
       "x": 320,
-      "y": 330
+      "y": 330,
+      "howto_url": "https://www.youtube.com/watch?v=kdmk2ZWPYz8"
     },
     {
       "id": "trick-014",
@@ -126,7 +139,8 @@
       "category": "ジャンプ系",
       "source_cell": "B21",
       "x": 320,
-      "y": 440
+      "y": 440,
+      "howto_url": "https://www.youtube.com/watch?v=u66PQPBd0d8"
     },
     {
       "id": "trick-015",
@@ -150,7 +164,8 @@
       "category": "ジャンプ系",
       "source_cell": "B24",
       "x": 320,
-      "y": 770
+      "y": 770,
+      "howto_url": "https://www.youtube.com/watch?v=-YLXhXoRQrM"
     },
     {
       "id": "trick-018",
@@ -158,7 +173,8 @@
       "category": "ストリングストリック系",
       "source_cell": "B27",
       "x": 640,
-      "y": 0
+      "y": 0,
+      "howto_url": "https://www.youtube.com/watch?v=BMBYYUA9HtE"
     },
     {
       "id": "trick-019",
@@ -166,7 +182,8 @@
       "category": "ストリングストリック系",
       "source_cell": "B28",
       "x": 640,
-      "y": 110
+      "y": 110,
+      "howto_url": "https://www.youtube.com/watch?v=FCv7HudxdHE"
     },
     {
       "id": "trick-020",
@@ -182,7 +199,8 @@
       "category": "ストリングストリック系",
       "source_cell": "B30",
       "x": 640,
-      "y": 330
+      "y": 330,
+      "howto_url": "https://www.youtube.com/watch?v=N0-fvVhXDsA"
     },
     {
       "id": "trick-022",
@@ -206,7 +224,8 @@
       "category": "ストリングストリック系",
       "source_cell": "B33",
       "x": 640,
-      "y": 660
+      "y": 660,
+      "howto_url": "https://www.youtube.com/watch?v=gdm-rKUJf2s"
     },
     {
       "id": "trick-025",
@@ -222,7 +241,8 @@
       "category": "ストリングストリック系",
       "source_cell": "B35",
       "x": 640,
-      "y": 880
+      "y": 880,
+      "howto_url": "https://www.youtube.com/watch?v=NUNsXNH9WTo"
     },
     {
       "id": "trick-027",
@@ -230,7 +250,8 @@
       "category": "ストリングストリック系",
       "source_cell": "B36",
       "x": 640,
-      "y": 990
+      "y": 990,
+      "howto_url": "https://www.youtube.com/watch?v=PcTAsHmUpMg"
     },
     {
       "id": "trick-028",
@@ -238,7 +259,8 @@
       "category": "ストリングストリック系",
       "source_cell": "B37",
       "x": 640,
-      "y": 1100
+      "y": 1100,
+      "howto_url": "https://www.youtube.com/watch?v=Je1uhqCPYtQ"
     },
     {
       "id": "trick-029",
@@ -246,7 +268,8 @@
       "category": "ストリングストリック系",
       "source_cell": "B38",
       "x": 640,
-      "y": 1210
+      "y": 1210,
+      "howto_url": "https://www.youtube.com/watch?v=sdVwsQOjQ1k"
     },
     {
       "id": "trick-030",
@@ -270,7 +293,8 @@
       "category": "ストリングストリック系",
       "source_cell": "B41",
       "x": 640,
-      "y": 1540
+      "y": 1540,
+      "howto_url": "https://www.youtube.com/watch?v=R0rSGOUXRjA"
     },
     {
       "id": "trick-033",
@@ -278,7 +302,8 @@
       "category": "アドバンスドトリック",
       "source_cell": "C3",
       "x": 960,
-      "y": 0
+      "y": 0,
+      "howto_url": "https://www.youtube.com/watch?v=FePGaf7nmCY"
     },
     {
       "id": "trick-034",
@@ -286,7 +311,8 @@
       "category": "アドバンスドトリック",
       "source_cell": "C4",
       "x": 960,
-      "y": 110
+      "y": 110,
+      "howto_url": "https://www.youtube.com/watch?v=n7vqQxWOmFI"
     },
     {
       "id": "trick-035",
@@ -294,7 +320,8 @@
       "category": "アドバンスドトリック",
       "source_cell": "C5",
       "x": 960,
-      "y": 220
+      "y": 220,
+      "howto_url": "https://www.youtube.com/watch?v=vOET1Rdri4Y"
     },
     {
       "id": "trick-036",
@@ -302,7 +329,8 @@
       "category": "アドバンスドトリック",
       "source_cell": "C6",
       "x": 960,
-      "y": 330
+      "y": 330,
+      "howto_url": "https://www.youtube.com/watch?v=xsF6sFt56Qo"
     },
     {
       "id": "trick-037",
@@ -318,7 +346,8 @@
       "category": "アドバンスドトリック",
       "source_cell": "C8",
       "x": 960,
-      "y": 550
+      "y": 550,
+      "howto_url": "https://www.youtube.com/watch?v=NFDgI3p-c1U"
     },
     {
       "id": "trick-039",
@@ -326,7 +355,8 @@
       "category": "アドバンスドトリック",
       "source_cell": "C9",
       "x": 960,
-      "y": 660
+      "y": 660,
+      "howto_url": "https://www.youtube.com/watch?v=27eB9TV8xvU"
     },
     {
       "id": "trick-040",
@@ -334,7 +364,8 @@
       "category": "アドバンスドトリック",
       "source_cell": "C10",
       "x": 960,
-      "y": 770
+      "y": 770,
+      "howto_url": "https://www.youtube.com/watch?v=iZcRAm40m7U"
     },
     {
       "id": "trick-041",
@@ -350,7 +381,8 @@
       "category": "アドバンスドトリック",
       "source_cell": "C12",
       "x": 960,
-      "y": 990
+      "y": 990,
+      "howto_url": "https://www.youtube.com/watch?v=pWmE_X_D5Fc"
     },
     {
       "id": "trick-043",
@@ -358,7 +390,8 @@
       "category": "アドバンスドトリック",
       "source_cell": "C13",
       "x": 960,
-      "y": 1100
+      "y": 1100,
+      "howto_url": "https://www.youtube.com/watch?v=vw3R3mIo8rw"
     },
     {
       "id": "trick-044",
@@ -366,7 +399,8 @@
       "category": "アドバンスドトリック",
       "source_cell": "C14",
       "x": 960,
-      "y": 1210
+      "y": 1210,
+      "howto_url": "https://www.youtube.com/watch?v=zfhmRvFy_fM"
     },
     {
       "id": "trick-045",
@@ -374,7 +408,8 @@
       "category": "ビースティング系",
       "source_cell": "C17",
       "x": 1280,
-      "y": 0
+      "y": 0,
+      "howto_url": "https://www.youtube.com/watch?v=9L9sDqpEMvI"
     },
     {
       "id": "trick-046",
@@ -382,7 +417,8 @@
       "category": "ビースティング系",
       "source_cell": "C18",
       "x": 1280,
-      "y": 110
+      "y": 110,
+      "howto_url": "https://www.youtube.com/watch?v=fjIFSyJmEfc"
     },
     {
       "id": "trick-047",
@@ -390,7 +426,8 @@
       "category": "ビースティング系",
       "source_cell": "C19",
       "x": 1280,
-      "y": 220
+      "y": 220,
+      "howto_url": "https://www.youtube.com/watch?v=p8dt6w4tQss"
     },
     {
       "id": "trick-048",
@@ -398,7 +435,8 @@
       "category": "ビースティング系",
       "source_cell": "C20",
       "x": 1280,
-      "y": 330
+      "y": 330,
+      "howto_url": "https://www.youtube.com/watch?v=rw6NSG8bvc8"
     },
     {
       "id": "trick-049",
@@ -406,7 +444,8 @@
       "category": "ビースティング系",
       "source_cell": "C21",
       "x": 1280,
-      "y": 440
+      "y": 440,
+      "howto_url": "https://www.youtube.com/watch?v=280CoHTip4A"
     },
     {
       "id": "trick-050",
@@ -422,7 +461,8 @@
       "category": "ビースティング系",
       "source_cell": "C23",
       "x": 1280,
-      "y": 660
+      "y": 660,
+      "howto_url": "https://www.youtube.com/watch?v=SRoc1wz22S0"
     },
     {
       "id": "trick-052",
@@ -430,7 +470,8 @@
       "category": "ビースティング系",
       "source_cell": "C24",
       "x": 1280,
-      "y": 770
+      "y": 770,
+      "howto_url": "https://www.youtube.com/watch?v=eKpv-CmIWd4"
     },
     {
       "id": "trick-053",
@@ -438,7 +479,8 @@
       "category": "ヘリコプター系",
       "source_cell": "C27",
       "x": 1600,
-      "y": 0
+      "y": 0,
+      "howto_url": "https://www.youtube.com/watch?v=Sy21vtEtbg0"
     },
     {
       "id": "trick-054",
@@ -454,7 +496,8 @@
       "category": "ヘリコプター系",
       "source_cell": "C29",
       "x": 1600,
-      "y": 220
+      "y": 220,
+      "howto_url": "https://www.youtube.com/watch?v=MjOFRHREtYU"
     },
     {
       "id": "trick-056",
@@ -462,7 +505,8 @@
       "category": "コンボ",
       "source_cell": "C33",
       "x": 1920,
-      "y": 0
+      "y": 0,
+      "howto_url": "https://www.youtube.com/watch?v=lhq-EzZMruE"
     },
     {
       "id": "trick-057",
@@ -470,7 +514,8 @@
       "category": "コンボ",
       "source_cell": "C34",
       "x": 1920,
-      "y": 110
+      "y": 110,
+      "howto_url": "https://www.youtube.com/watch?v=xtLZIuzVycw"
     },
     {
       "id": "trick-058",
@@ -478,7 +523,8 @@
       "category": "5Aマウント系",
       "source_cell": "C37",
       "x": 2232.3060406538834,
-      "y": -21.98274098890389
+      "y": -21.98274098890389,
+      "howto_url": "https://www.youtube.com/watch?v=15a9Z76s9aA"
     },
     {
       "id": "trick-059",
@@ -486,7 +532,8 @@
       "category": "5Aマウント系",
       "source_cell": "C38",
       "x": 2240,
-      "y": 110
+      "y": 110,
+      "howto_url": "https://www.youtube.com/watch?v=PttGklvzERU"
     },
     {
       "id": "trick-060",
@@ -494,7 +541,8 @@
       "category": "5Aマウント系",
       "source_cell": "C39",
       "x": 2240,
-      "y": 220
+      "y": 220,
+      "howto_url": "https://www.youtube.com/watch?v=BES8P4ETKiw"
     },
     {
       "id": "trick-061",
@@ -502,7 +550,8 @@
       "category": "5Aマウント系",
       "source_cell": "C40",
       "x": 2240,
-      "y": 330
+      "y": 330,
+      "howto_url": "https://www.youtube.com/watch?v=XuBW-WFsXBk"
     },
     {
       "id": "trick-062",
@@ -510,7 +559,8 @@
       "category": "5Aマウント系",
       "source_cell": "C41",
       "x": 2240,
-      "y": 440
+      "y": 440,
+      "howto_url": "https://www.youtube.com/watch?v=LDeGaGsJoeg"
     },
     {
       "id": "trick-063",
@@ -518,7 +568,8 @@
       "category": "ベーシックフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D3",
       "x": 2560,
-      "y": 0
+      "y": 0,
+      "howto_url": "https://www.youtube.com/watch?v=06RT4m2QMl8"
     },
     {
       "id": "trick-064",
@@ -534,7 +585,8 @@
       "category": "ベーシックフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D5",
       "x": 2560,
-      "y": 220
+      "y": 220,
+      "howto_url": "https://www.youtube.com/watch?v=QoIoXQcic5k"
     },
     {
       "id": "trick-066",
@@ -542,7 +594,8 @@
       "category": "ベーシックフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D7",
       "x": 2560,
-      "y": 330
+      "y": 330,
+      "howto_url": "https://www.youtube.com/watch?v=5BfYv3Xldes"
     },
     {
       "id": "trick-067",
@@ -550,7 +603,8 @@
       "category": "ベーシックフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D8",
       "x": 2560,
-      "y": 440
+      "y": 440,
+      "howto_url": "https://www.youtube.com/watch?v=Doqz-kjIMPY"
     },
     {
       "id": "trick-068",
@@ -582,7 +636,8 @@
       "category": "アドバンスドフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D14",
       "x": 2880,
-      "y": 220
+      "y": 220,
+      "howto_url": "https://www.youtube.com/watch?v=1oHCgHLhymg"
     },
     {
       "id": "trick-072",
@@ -590,7 +645,8 @@
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D17",
       "x": 3200,
-      "y": 0
+      "y": 0,
+      "howto_url": "https://www.youtube.com/watch?v=UA4e255DT7Y"
     },
     {
       "id": "trick-073",
@@ -598,7 +654,8 @@
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D18",
       "x": 3200,
-      "y": 110
+      "y": 110,
+      "howto_url": "https://www.youtube.com/watch?v=m4pPI6z4Sm8"
     },
     {
       "id": "trick-074",
@@ -606,7 +663,8 @@
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D19",
       "x": 3200,
-      "y": 220
+      "y": 220,
+      "howto_url": "https://www.youtube.com/watch?v=XvEHr7l7e5o"
     },
     {
       "id": "trick-075",
@@ -614,7 +672,8 @@
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D20",
       "x": 3200,
-      "y": 330
+      "y": 330,
+      "howto_url": "https://www.youtube.com/watch?v=F3sinWmM2ZI"
     },
     {
       "id": "trick-076",
@@ -622,7 +681,8 @@
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D21",
       "x": 3200,
-      "y": 440
+      "y": 440,
+      "howto_url": "https://www.youtube.com/watch?v=kI4Ksr6iiyg"
     },
     {
       "id": "trick-077",
@@ -630,7 +690,8 @@
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D22",
       "x": 3200,
-      "y": 550
+      "y": 550,
+      "howto_url": "https://www.youtube.com/watch?v=wv8T_a8zaYY"
     },
     {
       "id": "trick-078",
@@ -638,7 +699,8 @@
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D23",
       "x": 3200,
-      "y": 660
+      "y": 660,
+      "howto_url": "https://www.youtube.com/watch?v=wv8T_a8zaYY"
     },
     {
       "id": "trick-079",
@@ -646,7 +708,8 @@
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D24",
       "x": 3200,
-      "y": 770
+      "y": 770,
+      "howto_url": "https://www.youtube.com/watch?v=80eSkWW-RR4"
     },
     {
       "id": "trick-080",
@@ -654,7 +717,8 @@
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D25",
       "x": 3200,
-      "y": 880
+      "y": 880,
+      "howto_url": "https://www.youtube.com/watch?v=XHkPgOxqbIk"
     }
   ],
   "edges": [
