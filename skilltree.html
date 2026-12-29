@@ -111,6 +111,9 @@ nav a{color:var(--green);text-decoration:none;margin-left:15px;font-size:12px}
   <button id="reset">RESET VIEW</button>
   <button id="fit">FIT ALL</button>
   <button id="export">EXPORT JSON</button>
+  <button id="addTrick">ADD TRICK</button>
+  <button id="editTrick">EDIT TRICK</button>
+  <button id="deleteTrick">DELETE TRICK</button>
   <button id="detailOff">DETAIL OFF</button>
 </div>
 
@@ -522,6 +525,139 @@ window.addEventListener("unhandledrejection",e=>{
   setStatus("処理エラー："+String(e.reason));
 });
 
+function getSelectedNode(){
+  const el=document.querySelector(".node.selected");
+  if(!el)return null;
+  return nodes.find(n=>n.id===el.id)||null;
+}
+
+// 技の追加
+$("addTrick").onclick=()=>{
+  if(!editMode){
+    setStatus("先にEDIT MODEをONにしてください。");
+    return;
+  }
+
+  const name=prompt("追加する技の名前を入力してください。");
+  if(!name)return;
+
+  const category=prompt(
+    "系統名を入力してください。\n\n"+
+    data.categories.join("\n")
+  );
+  if(!category)return;
+
+  if(!data.categories.includes(category)){
+    if(!confirm("新しい系統として追加しますか？"))return;
+    data.categories.push(category);
+  }
+
+  const num=nodes.length+1;
+  const id="trick-"+String(num).padStart(3,"0");
+
+  const node={
+    id:id,
+    name:name,
+    category:category,
+    source_cell:"",
+    x:Math.max(...nodes.map(n=>n.x))+260,
+    y:100
+  };
+
+  nodes.push(node);
+
+  const index=data.categories.indexOf(category);
+  const color=colors[(index<0?0:index)%colors.length];
+
+  createNode(node,color);
+
+  setStatus("新しい技を追加しました："+name);
+};
+
+// 技名・系統の編集
+$("editTrick").onclick=()=>{
+  if(!editMode){
+    setStatus("先にEDIT MODEをONにしてください。");
+    return;
+  }
+
+  const node=getSelectedNode();
+
+  if(!node){
+    setStatus("編集するノードをクリックして選択してください。");
+    return;
+  }
+
+  const newName=prompt("技名を編集してください。",node.name);
+  if(!newName)return;
+
+  const newCategory=prompt(
+    "系統名を編集してください。\n\n"+
+    data.categories.join("\n"),
+    node.category
+  );
+  if(!newCategory)return;
+
+  if(!data.categories.includes(newCategory)){
+    if(!confirm("新しい系統として追加しますか？"))return;
+    data.categories.push(newCategory);
+  }
+
+  node.name=newName;
+  node.category=newCategory;
+
+  const el=document.getElementById(node.id);
+
+  if(el){
+    el.querySelector(".name").textContent=node.name;
+    el.querySelector(".category").textContent=node.category;
+
+    const index=data.categories.indexOf(newCategory);
+    const color=colors[(index<0?0:index)%colors.length];
+
+    el.style.setProperty("--color",color);
+  }
+
+  setStatus("技を編集しました："+newName);
+};
+
+// 技の削除
+$("deleteTrick").onclick=()=>{
+  if(!editMode){
+    setStatus("先にEDIT MODEをONにしてください。");
+    return;
+  }
+
+  const node=getSelectedNode();
+
+  if(!node){
+    setStatus("削除するノードをクリックして選択してください。");
+    return;
+  }
+
+  if(!confirm(
+    "この技を削除しますか？\n\n"+
+    node.name+"\n\n"+
+    "接続線も一緒に削除されます。"
+  ))return;
+
+  nodes=nodes.filter(n=>n.id!==node.id);
+
+  edges=edges.filter(e=>
+    e.from!==node.id&&e.to!==node.id
+  );
+
+  const el=document.getElementById(node.id);
+  if(el)el.remove();
+
+  selectedEdge=null;
+
+  $("detail").style.display="none";
+
+  drawEdges();
+
+  setStatus("技を削除しました："+node.name);
+};
 loadTree().catch(error=>{
   setStatus("読み込みエラー："+error.message);
   console.error(error);
