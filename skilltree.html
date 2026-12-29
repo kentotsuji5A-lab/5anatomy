@@ -89,6 +89,38 @@ nav a{color:var(--green);text-decoration:none;margin-left:15px;font-size:12px}
   #map{height:calc(100dvh - 165px)}
   .node{width:190px}
 }
+  #detailVideo{
+  margin-top:20px;
+  padding:12px;
+  border-top:1px solid #444;
+  color:#fff;
+}
+
+#detailVideo h3{
+  color:#aaff00;
+  font-size:14px;
+  letter-spacing:2px;
+}
+
+#detailVideo iframe{
+  display:block;
+  width:100%;
+  max-width:560px;
+  aspect-ratio:16/9;
+  height:auto;
+  margin-top:12px;
+  border-radius:8px;
+  background:#111;
+}
+
+#detailVideo a{
+  color:#aaff00;
+  text-decoration:none;
+}
+
+#detailVideo a:hover{
+  text-decoration:underline;
+}
 </style>
 </head>
 <body>
@@ -214,97 +246,72 @@ function showDetail(node){
 
   const el=document.getElementById(node.id);
   if(el)el.classList.add("selected");
-}
 
-function createNode(node,color){
-  const el=document.createElement("div");
-  el.className="node";
-  el.id=node.id;
-  el.style.setProperty("--color",color);
-  el.style.left=node.x+"px";
-  el.style.top=node.y+"px";
+  // ===== HOW TO VIDEO =====
+  let videoArea=document.getElementById("detailVideo");
 
-  const cat=document.createElement("div");
-  cat.className="category";
-  cat.textContent=node.category;
+  if(!videoArea){
+    videoArea=document.createElement("div");
+    videoArea.id="detailVideo";
 
-  const name=document.createElement("div");
-  name.className="name";
-  name.textContent=node.name;
+    $("detail").appendChild(videoArea);
+  }
 
-  el.append(cat,name);
-  world.appendChild(el);
+  videoArea.innerHTML="";
 
-  let dragging=false;
-  let moved=false;
-  let startX=0,startY=0,origX=0,origY=0;
+  const title=document.createElement("h3");
+  title.textContent="HOW TO VIDEO";
+  videoArea.appendChild(title);
 
-  el.addEventListener("pointerdown",e=>{
-    e.stopPropagation();
-    dragging=true;
-    moved=false;
-    startX=e.clientX;
-    startY=e.clientY;
-    origX=node.x;
-    origY=node.y;
-    el.setPointerCapture(e.pointerId);
-  });
+  if(node.howto_url){
+    const videoUrl=node.howto_url;
 
-  el.addEventListener("pointermove",e=>{
-    if(!dragging||!editMode)return;
+    // YouTube動画URLを埋め込み用URLに変換
+    let embedUrl="";
 
-    const dx=(e.clientX-startX)/scale;
-    const dy=(e.clientY-startY)/scale;
+    if(videoUrl.includes("youtube.com/watch")){
+      const videoId=new URL(videoUrl).searchParams.get("v");
 
-    if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
-
-    node.x=origX+dx;
-    node.y=origY+dy;
-    el.style.left=node.x+"px";
-    el.style.top=node.y+"px";
-    drawEdges();
-  });
-
-  el.addEventListener("pointerup",()=>{
-    dragging=false;
-
-    if(moved)return;
-
-    if(connectMode){
-      if(!connectFrom){
-        connectFrom=node;
-        el.classList.add("connecting");
-        setStatus("接続元を選択。次に接続先をクリック。");
-      }else if(connectFrom.id!==node.id){
-        const exists=edges.some(e=>
-          e.from===connectFrom.id&&e.to===node.id
-        );
-
-        if(!exists){
-          saveUndo();
-          
-          edges.push({
-            from:connectFrom.id,
-            to:node.id,
-            type:"custom"
-          });
-          setStatus("接続を追加しました。");
-        }else{
-          setStatus("すでに接続されています。");
-        }
-
-        document.querySelectorAll(".connecting").forEach(el=>{
-          el.classList.remove("connecting");
-        });
-        connectFrom=null;
-        drawEdges();
+      if(videoId){
+        embedUrl="https://www.youtube.com/embed/"+videoId;
       }
-    }else{
-      showDetail(node);
-    }
-  });
+    }else if(videoUrl.includes("youtu.be/")){
+      const videoId=new URL(videoUrl).pathname.slice(1);
 
-  return el;
+      if(videoId){
+        embedUrl="https://www.youtube.com/embed/"+videoId;
+      }
+    }
+
+    if(embedUrl){
+      const iframe=document.createElement("iframe");
+
+      iframe.src=embedUrl;
+      iframe.width="100%";
+      iframe.height="220";
+      iframe.style.border="0";
+      iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen=true;
+      iframe.title=node.name+" How To Video";
+
+      videoArea.appendChild(iframe);
+    }
+
+    const link=document.createElement("a");
+    link.href=videoUrl;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent="動画を別ページで開く";
+    link.style.display="block";
+    link.style.marginTop="10px";
+
+    videoArea.appendChild(link);
+
+  }else{
+    const message=document.createElement("p");
+    message.textContent="How To動画は準備中です。";
+    videoArea.appendChild(message);
+  }
 }
 
 function validateData(d){
