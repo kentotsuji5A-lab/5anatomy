@@ -72,23 +72,65 @@ nav a{color:var(--green);text-decoration:none;margin-left:15px;font-size:12px}
 .node.connecting{outline:3px solid white}
 .node .category{font-size:10px;color:var(--color);margin-bottom:7px}
 .node .name{font-size:13px;font-weight:bold;line-height:1.5}
+
+/* ===== DETAIL PANEL ===== */
 #detail{
-  position:absolute;right:15px;bottom:15px;width:min(320px,90%);
-  padding:20px;background:#202127;border:1px solid var(--green);
-  border-radius:10px;display:none;z-index:10;box-shadow:0 0 20px #0009
+  position:absolute;
+  right:15px;
+  bottom:15px;
+  width:min(320px,90%);
+  height:auto;
+  min-width:260px;
+  min-height:220px;
+  max-width:calc(100vw - 30px);
+  max-height:calc(100dvh - 30px);
+  padding:20px;
+  background:#202127;
+  border:1px solid var(--green);
+  border-radius:10px;
+  display:none;
+  z-index:10;
+  box-shadow:0 0 20px #0009;
+  overflow:auto;
+  resize:both;
 }
-#detail h2{font-size:18px;color:var(--green)}
-#detail p{font-size:12px;color:#bbb;overflow-wrap:anywhere}
-#close{float:right;background:none;color:#fff;border:none;font-size:20px;cursor:pointer}
-@media(max-width:600px){
-  header{height:80px;padding:12px}
-  .logo{font-size:22px}
-  nav{right:10px;top:28px}
-  nav a{margin-left:5px;font-size:10px}
-  #map{height:calc(100dvh - 165px)}
-  .node{width:190px}
+
+#detailHeader{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #444;
+  padding-bottom:10px;
+  margin-bottom:10px;
+  cursor:move;
+  user-select:none;
 }
-  #detailVideo{
+
+#detail h2{
+  font-size:18px;
+  color:var(--green);
+  margin:0;
+  overflow-wrap:anywhere;
+}
+
+#detail p{
+  font-size:12px;
+  color:#bbb;
+  overflow-wrap:anywhere;
+}
+
+#close{
+  background:none;
+  color:#fff;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+  flex-shrink:0;
+  margin-left:10px;
+}
+
+/* ===== HOW TO VIDEO ===== */
+#detailVideo{
   margin-top:20px;
   padding:12px;
   border-top:1px solid #444;
@@ -120,10 +162,33 @@ nav a{color:var(--green);text-decoration:none;margin-left:15px;font-size:12px}
 #detailVideo a:hover{
   text-decoration:underline;
 }
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+  header{height:80px;padding:12px}
+  .logo{font-size:22px}
+  nav{right:10px;top:28px}
+  nav a{margin-left:5px;font-size:10px}
+  #map{height:calc(100dvh - 165px)}
+  .node{width:190px}
+
+  /* スマホ版Detailは従来どおり */
+  #detail{
+    resize:none;
+    min-width:0;
+    min-height:0;
+    width:min(320px,90%);
+    max-height:75dvh;
+    overflow:auto;
+  }
+
+  #detailHeader{
+    cursor:default;
+  }
+}
 </style>
 </head>
 <body>
-
 <header>
   <div class="logo">5ANATOMY</div>
   <div class="subtitle">5A TRICK SKILL TREE</div>
@@ -157,8 +222,10 @@ nav a{color:var(--green);text-decoration:none;margin-left:15px;font-size:12px}
 </div>
 
 <div id="detail">
-  <button id="close">×</button>
-  <h2 id="detailName"></h2>
+  <div id="detailHeader">
+    <h2 id="detailName"></h2>
+    <button id="close">×</button>
+  </div>
   <p id="detailCategory"></p>
   <p id="detailId"></p>
 </div>
@@ -337,42 +404,119 @@ function validateData(d){
 }
 
 function createNode(node,color){
-  const el=document.createElement("div"); el.className="node"; el.id=node.id;
-  el.style.left=node.x+"px"; el.style.top=node.y+"px"; el.style.setProperty("--color",color);
-  const category=document.createElement("div"); category.className="category"; category.textContent=node.category;
-  const name=document.createElement("div"); name.className="name"; name.textContent=node.name;
-  el.append(category,name); world.appendChild(el);
+  const el=document.createElement("div");
+  el.className="node";
+  el.id=node.id;
+  el.style.left=node.x+"px";
+  el.style.top=node.y+"px";
+  el.style.setProperty("--color",color);
+
+  const category=document.createElement("div");
+  category.className="category";
+  category.textContent=node.category;
+
+  const name=document.createElement("div");
+  name.className="name";
+  name.textContent=node.name;
+
+  el.append(category,name);
+  world.appendChild(el);
+
   let drag=null, moved=false;
+
   el.addEventListener("pointerdown",e=>{
-    if(!editMode||e.button!==0)return; e.stopPropagation();
-    drag={x:e.clientX,y:e.clientY,startX:node.x,startY:node.y}; moved=false; saveUndo();
+    if(!editMode||e.button!==0)return;
+    e.stopPropagation();
+
+    drag={
+      x:e.clientX,
+      y:e.clientY,
+      startX:node.x,
+      startY:node.y
+    };
+
+    moved=false;
+    saveUndo();
     el.setPointerCapture(e.pointerId);
   });
+
   el.addEventListener("pointermove",e=>{
-    if(!drag)return; const dx=(e.clientX-drag.x)/scale,dy=(e.clientY-drag.y)/scale;
+    if(!drag)return;
+
+    const dx=(e.clientX-drag.x)/scale;
+    const dy=(e.clientY-drag.y)/scale;
+
     if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
-    node.x=drag.startX+dx;node.y=drag.startY+dy;
-    el.style.left=node.x+"px";el.style.top=node.y+"px";drawEdges();
+
+    node.x=drag.startX+dx;
+    node.y=drag.startY+dy;
+
+    el.style.left=node.x+"px";
+    el.style.top=node.y+"px";
+    drawEdges();
   });
-  el.addEventListener("pointerup",()=>{if(drag&&moved)setStatus("ノードを移動しました。EXPORT JSONで保存できます。");drag=null;});
-  el.addEventListener("pointercancel",()=>{drag=null;});
-  el.addEventListener("click",e=>{
-    e.stopPropagation(); if(moved){moved=false;return;}
-    if(connectMode){
-      if(!connectFrom){connectFrom=node.id;el.classList.add("connecting");setStatus("接続元を選択しました。次に接続先をクリック。");}
-      else if(connectFrom===node.id){connectFrom=null;el.classList.remove("connecting");setStatus("同じノードは接続できません。");}
-      else{
-        const exists=edges.some(edge=>edge.from===connectFrom&&edge.to===node.id);
-        if(!exists){saveUndo();edges.push({from:connectFrom,to:node.id});}
-        document.querySelectorAll(".connecting").forEach(n=>n.classList.remove("connecting"));
-        connectFrom=null;drawEdges();setStatus(exists?"その接続は既にあります。":"接続線を追加しました。");
-      } return;
+
+  el.addEventListener("pointerup",()=>{
+    if(drag&&moved){
+      setStatus("ノードを移動しました。EXPORT JSONで保存できます。");
     }
+    drag=null;
+  });
+
+  el.addEventListener("pointercancel",()=>{
+    drag=null;
+  });
+
+  el.addEventListener("click",e=>{
+    e.stopPropagation();
+
+    if(moved){
+      moved=false;
+      return;
+    }
+
+    if(connectMode){
+      if(!connectFrom){
+        connectFrom=node.id;
+        el.classList.add("connecting");
+        setStatus("接続元を選択しました。次に接続先をクリック。");
+      }
+      else if(connectFrom===node.id){
+        connectFrom=null;
+        el.classList.remove("connecting");
+        setStatus("同じノードは接続できません。");
+      }
+      else{
+        const exists=edges.some(edge=>
+          edge.from===connectFrom&&edge.to===node.id
+        );
+
+        if(!exists){
+          saveUndo();
+          edges.push({from:connectFrom,to:node.id});
+        }
+
+        document.querySelectorAll(".connecting").forEach(n=>
+          n.classList.remove("connecting")
+        );
+
+        connectFrom=null;
+        drawEdges();
+
+        setStatus(
+          exists?
+          "その接続は既にあります。":
+          "接続線を追加しました。"
+        );
+      }
+      return;
+    }
+
     showDetail(node);
   });
+
   return el;
 }
-
 async function loadTree(){
   setStatus("JSONを読み込み中...");
 
@@ -425,6 +569,7 @@ $("edit").parentElement.insertBefore(
   undoButton,
   $("edit")
 );
+
 // ===== SEARCH & CATEGORY FILTER =====
 const searchPanel=document.createElement("div");
 searchPanel.style.display="flex";
@@ -468,23 +613,42 @@ function updateCategoryFilter(){
 function applyFilters(){
   const keyword=searchInput.value.toLowerCase();
   const category=categorySelect.value;
+
   nodes.forEach(node=>{
-    const el=document.getElementById(node.id); if(!el)return;
+    const el=document.getElementById(node.id);
+    if(!el)return;
+
     const matchName=node.name.toLowerCase().includes(keyword);
     const matchCategory=category==="ALL"||node.category===category;
+
     el.style.display=matchName&&matchCategory?"":"none";
   });
+
   drawEdges();
 }
+
 searchInput.addEventListener("input",applyFilters);
+
 searchInput.addEventListener("change",()=>{
-  const keyword=searchInput.value.trim().toLowerCase(); if(!keyword)return;
+  const keyword=searchInput.value.trim().toLowerCase();
+  if(!keyword)return;
+
   const node=nodes.find(n=>n.name.toLowerCase().includes(keyword));
-  if(!node){setStatus("該当する技が見つかりません。");return;}
+
+  if(!node){
+    setStatus("該当する技が見つかりません。");
+    return;
+  }
+
   panX=map.clientWidth/2-(node.x+115)*scale;
   panY=map.clientHeight/2-(node.y+32)*scale;
-  transform(); showDetail(node); setStatus("検索結果："+node.name);
+
+  transform();
+  showDetail(node);
+
+  setStatus("検索結果："+node.name);
 });
+
 categorySelect.addEventListener("change",applyFilters);
 
 function zoom(factor){
@@ -494,9 +658,15 @@ function zoom(factor){
 
 $("edit").onclick=()=>{
   editMode=!editMode;
+
   $("edit").textContent="EDIT MODE: "+(editMode?"ON":"OFF");
   $("edit").classList.toggle("active",editMode);
-  setStatus(editMode?"編集モードON。ノード移動ができます。":"編集モードOFF");
+
+  setStatus(
+    editMode?
+    "編集モードON。ノード移動ができます。":
+    "編集モードOFF"
+  );
 };
 
 $("connect").onclick=()=>{
@@ -512,7 +682,8 @@ $("connect").onclick=()=>{
     el.classList.remove("connecting");
   });
 
-  setStatus(connectMode?
+  setStatus(
+    connectMode?
     "接続モードON。接続元と接続先を順番にクリック。":
     "接続モードOFF"
   );
@@ -530,14 +701,16 @@ $("deleteEdge").onclick=()=>{
   }
 
   saveUndo();
+
   edges.splice(selectedEdge,1);
   selectedEdge=null;
+
   drawEdges();
+
   setStatus("接続線を削除しました。");
 };
 
-$("plus")
-.onclick=()=>zoom(1.2);
+$("plus").onclick=()=>zoom(1.2);
 
 $("minus").onclick=()=>zoom(0.8);
 
@@ -562,6 +735,7 @@ $("fit").onclick=()=>{
 
   panX=30;
   panY=30;
+
   transform();
 };
 
@@ -585,11 +759,14 @@ $("export").onclick=()=>{
 
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
+
   a.href=url;
   a.download="5A_skilltree_initial.json";
+
   document.body.appendChild(a);
   a.click();
   a.remove();
+
   URL.revokeObjectURL(url);
 
   setStatus("JSONを書き出しました。");
@@ -603,33 +780,212 @@ $("detailOff").onclick=()=>{
   $("detail").style.display="none";
 };
 
+// ===== PC DETAIL DRAG =====
+const detail=$("detail");
+const detailHeader=$("detailHeader");
+
+let detailDrag=null;
+
+detailHeader.addEventListener("pointerdown",e=>{
+
+  // PC版のみ
+  if(window.innerWidth<=600)return;
+
+  // 閉じるボタンを押したときは移動しない
+  if(e.target.closest("#close"))return;
+
+  e.preventDefault();
+
+  const rect=detail.getBoundingClientRect();
+
+  // 初回移動時にright/bottom指定からleft/top指定へ切り替える
+  detail.style.left=rect.left+"px";
+  detail.style.top=rect.top+"px";
+  detail.style.right="auto";
+  detail.style.bottom="auto";
+
+  detailDrag={
+    pointerId:e.pointerId,
+    startX:e.clientX,
+    startY:e.clientY,
+    left:rect.left,
+    top:rect.top
+  };
+
+  detailHeader.setPointerCapture(e.pointerId);
+});
+
+detailHeader.addEventListener("pointermove",e=>{
+
+  if(!detailDrag)return;
+  if(e.pointerId!==detailDrag.pointerId)return;
+
+  const dx=e.clientX-detailDrag.startX;
+  const dy=e.clientY-detailDrag.startY;
+
+  const width=detail.offsetWidth;
+  const height=detail.offsetHeight;
+
+  let newLeft=detailDrag.left+dx;
+  let newTop=detailDrag.top+dy;
+
+  // 画面外へ行きすぎないように制限
+  newLeft=Math.max(
+    0,
+    Math.min(newLeft,window.innerWidth-width)
+  );
+
+  newTop=Math.max(
+    0,
+    Math.min(newTop,window.innerHeight-height)
+  );
+
+  detail.style.left=newLeft+"px";
+  detail.style.top=newTop+"px";
+});
+
+function stopDetailDrag(){
+  detailDrag=null;
+}
+
+detailHeader.addEventListener("pointerup",stopDetailDrag);
+detailHeader.addEventListener("pointercancel",stopDetailDrag);
+
+// ウィンドウサイズ変更時に画面内へ収める
+window.addEventListener("resize",()=>{
+
+  if(window.innerWidth<=600)return;
+  if(detail.style.display==="none")return;
+
+  const rect=detail.getBoundingClientRect();
+
+  let left=Math.max(
+    0,
+    Math.min(rect.left,window.innerWidth-rect.width)
+  );
+
+  let top=Math.max(
+    0,
+    Math.min(rect.top,window.innerHeight-rect.height)
+  );
+
+  detail.style.left=left+"px";
+  detail.style.top=top+"px";
+  detail.style.right="auto";
+  detail.style.bottom="auto";
+});
 // 背景ドラッグ移動とスマホのピンチズーム（Pointer Eventsで統一）
-const activePointers=new Map(); let backgroundDrag=null; let pinchState=null;
-function pointerMid(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
-function pointerDistance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+const activePointers=new Map();
+let backgroundDrag=null;
+let pinchState=null;
+
+function pointerMid(a,b){
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+}
+
+function pointerDistance(a,b){
+  return Math.hypot(a.x-b.x,a.y-b.y);
+}
+
 map.addEventListener("pointerdown",e=>{
   if(e.target.closest(".node"))return;
-  activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY}); map.setPointerCapture(e.pointerId);
-  if(activePointers.size===1)backgroundDrag={x:e.clientX,y:e.clientY,px:panX,py:panY};
+
+  activePointers.set(e.pointerId,{
+    x:e.clientX,
+    y:e.clientY
+  });
+
+  map.setPointerCapture(e.pointerId);
+
+  if(activePointers.size===1){
+    backgroundDrag={
+      x:e.clientX,
+      y:e.clientY,
+      px:panX,
+      py:panY
+    };
+  }
   else if(activePointers.size>=2){
-    backgroundDrag=null;const pts=[...activePointers.values()],mid=pointerMid(pts[0],pts[1]),rect=map.getBoundingClientRect();
-    pinchState={distance:Math.max(1,pointerDistance(pts[0],pts[1])),scale:scale,worldX:(mid.x-rect.left-panX)/scale,worldY:(mid.y-rect.top-panY)/scale};
+    backgroundDrag=null;
+
+    const pts=[...activePointers.values()];
+    const mid=pointerMid(pts[0],pts[1]);
+    const rect=map.getBoundingClientRect();
+
+    pinchState={
+      distance:Math.max(
+        1,
+        pointerDistance(pts[0],pts[1])
+      ),
+      scale:scale,
+      worldX:(mid.x-rect.left-panX)/scale,
+      worldY:(mid.y-rect.top-panY)/scale
+    };
   }
 });
+
 map.addEventListener("pointermove",e=>{
-  if(!activePointers.has(e.pointerId))return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(!activePointers.has(e.pointerId))return;
+
+  activePointers.set(e.pointerId,{
+    x:e.clientX,
+    y:e.clientY
+  });
+
   if(activePointers.size>=2&&pinchState){
-    const pts=[...activePointers.values()],mid=pointerMid(pts[0],pts[1]),rect=map.getBoundingClientRect();
-    scale=Math.min(2.5,Math.max(0.2,pinchState.scale*pointerDistance(pts[0],pts[1])/pinchState.distance));
-    panX=mid.x-rect.left-pinchState.worldX*scale;panY=mid.y-rect.top-pinchState.worldY*scale;transform();e.preventDefault();
-  }else if(activePointers.size===1&&backgroundDrag){panX=backgroundDrag.px+e.clientX-backgroundDrag.x;panY=backgroundDrag.py+e.clientY-backgroundDrag.y;transform();}
+    const pts=[...activePointers.values()];
+    const mid=pointerMid(pts[0],pts[1]);
+    const rect=map.getBoundingClientRect();
+
+    scale=Math.min(
+      2.5,
+      Math.max(
+        0.2,
+        pinchState.scale*
+        pointerDistance(pts[0],pts[1])/
+        pinchState.distance
+      )
+    );
+
+    panX=mid.x-rect.left-pinchState.worldX*scale;
+    panY=mid.y-rect.top-pinchState.worldY*scale;
+
+    transform();
+    e.preventDefault();
+  }
+  else if(activePointers.size===1&&backgroundDrag){
+    panX=backgroundDrag.px+e.clientX-backgroundDrag.x;
+    panY=backgroundDrag.py+e.clientY-backgroundDrag.y;
+
+    transform();
+  }
 });
+
 function endPointer(e){
-  activePointers.delete(e.pointerId);backgroundDrag=null;pinchState=null;
-  if(activePointers.size===1){const pt=[...activePointers.values()][0];backgroundDrag={x:pt.x,y:pt.y,px:panX,py:panY};}
+  activePointers.delete(e.pointerId);
+
+  backgroundDrag=null;
+  pinchState=null;
+
+  if(activePointers.size===1){
+    const pt=[...activePointers.values()][0];
+
+    backgroundDrag={
+      x:pt.x,
+      y:pt.y,
+      px:panX,
+      py:panY
+    };
+  }
 }
-map.addEventListener("pointerup",endPointer);map.addEventListener("pointercancel",endPointer);
-map.addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY<0?1.1:0.9);},{passive:false});
+
+map.addEventListener("pointerup",endPointer);
+map.addEventListener("pointercancel",endPointer);
+
+map.addEventListener("wheel",e=>{
+  e.preventDefault();
+  zoom(e.deltaY<0?1.1:0.9);
+},{passive:false});
 
 window.addEventListener("error",e=>{
   setStatus("JavaScriptエラー："+e.message);
@@ -641,9 +997,12 @@ window.addEventListener("unhandledrejection",e=>{
 
 function getSelectedNode(){
   const el=document.querySelector(".node.selected");
+
   if(!el)return null;
+
   return nodes.find(n=>n.id===el.id)||null;
 }
+
 // ===== UNDO HISTORY =====
 let undoStack=[];
 
@@ -680,6 +1039,7 @@ function undo(){
   nodes.forEach(node=>{
     const index=data.categories.indexOf(node.category);
     const color=colors[(index<0?0:index)%colors.length];
+
     createNode(node,color);
   });
 
@@ -692,6 +1052,7 @@ function undo(){
 
   setStatus("直前の操作を取り消しました。");
 }
+
 // ===== UNIQUE ID =====
 function generateUniqueId(){
   let num=1;
@@ -705,99 +1066,7 @@ function generateUniqueId(){
   return id;
 }
 
-// 技の追加
-$("addTrick").onclick=()=>{
-  if(!editMode){
-    setStatus("先にEDIT MODEをONにしてください。");
-    return;
-  }
-
-  const name=prompt("追加する技の名前を入力してください。");
-  if(!name)return;
-
-  const category=prompt(
-    "系統名を入力してください。\n\n"+
-    data.categories.join("\n")
-  );
-  if(!category)return;
-
-  if(!data.categories.includes(category)){
-    if(!confirm("新しい系統として追加しますか？"))return;
-    data.categories.push(category);
-  }
-
-  const id=generateUniqueId();
-
-  const node={
-    id:id,
-    name:name,
-    category:category,
-    source_cell:"",
-    x:Math.max(...nodes.map(n=>n.x))+260,
-    y:100
-  };
-
-  saveUndo();
-  nodes.push(node);
-  data.nodes=nodes;
-
-  const index=data.categories.indexOf(category);
-  const color=colors[(index<0?0:index)%colors.length];
-
-  createNode(node,color);
-
-  setStatus("新しい技を追加しました："+name);
-};
-
-// 技名・系統の編集
-$("editTrick").onclick=()=>{
-  if(!editMode){
-    setStatus("先にEDIT MODEをONにしてください。");
-    return;
-  }
-
-  const node=getSelectedNode();
-
-  if(!node){
-    setStatus("編集するノードをクリックして選択してください。");
-    return;
-  }
-
-  const newName=prompt("技名を編集してください。",node.name);
-  if(!newName)return;
-
-  const newCategory=prompt(
-    "系統名を編集してください。\n\n"+
-    data.categories.join("\n"),
-    node.category
-  );
-  if(!newCategory)return;
-
-  if(!data.categories.includes(newCategory)){
-    if(!confirm("新しい系統として追加しますか？"))return;
-    data.categories.push(newCategory);
-  }
-
-  saveUndo();
-  node.name=newName;
-  node.category=newCategory;
-
-  const el=document.getElementById(node.id);
-
-  if(el){
-    el.querySelector(".name").textContent=node.name;
-    el.querySelector(".category").textContent=node.category;
-
-    const index=data.categories.indexOf(newCategory);
-    const color=colors[(index<0?0:index)%colors.length];
-
-    el.style.setProperty("--color",color);
-  }
-
-  setStatus("技を編集しました："+newName);
-};
-
-// 技の削除
+// ===== TRICK DELETE =====
 $("deleteTrick").onclick=()=>{
   if(!editMode){
     setStatus("先にEDIT MODEをONにしてください。");
@@ -818,6 +1087,7 @@ $("deleteTrick").onclick=()=>{
   ))return;
 
   saveUndo();
+
   nodes=nodes.filter(n=>n.id!==node.id);
 
   edges=edges.filter(e=>
@@ -835,6 +1105,7 @@ $("deleteTrick").onclick=()=>{
 
   setStatus("技を削除しました："+node.name);
 };
+
 loadTree().catch(error=>{
   setStatus("読み込みエラー："+error.message);
   console.error(error);
