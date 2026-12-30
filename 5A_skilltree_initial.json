@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "5Aトリック スキルツリー初期案",
-  "notes": "編集後の配置・接続データ\nHow To動画: REWIND公式5Aトリックリストで技名が明確に一致するものに howto_url を追加。未掲載・判別困難な技は空欄のまま。",
+  "notes": "編集後の配置・接続データ",
   "categories": [
     "ベーシックトリック（5A基礎トリック）",
     "ジャンプ系",
@@ -21,8 +21,8 @@
       "name": "トラピーズ・スイッチ — Trapeze Switch",
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B3",
-      "x": 1.3724174634373298,
-      "y": -144.97003908896235,
+      "x": 2767.1359469116205,
+      "y": -19.89566499286156,
       "howto_url": "https://www.youtube.com/watch?v=LIp7pwlsKGQ"
     },
     {
@@ -30,8 +30,8 @@
       "name": "360（スリーシックスティ） — 360 / Three-Sixty",
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B4",
-      "x": -282.1118426909332,
-      "y": 91.68104917591343,
+      "x": 14.48610021400698,
+      "y": -21.761027578755808,
       "howto_url": "https://www.youtube.com/watch?v=2DSZeYJs3zw"
     },
     {
@@ -39,8 +39,8 @@
       "name": "エアリアル — Aerial",
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B5",
-      "x": 21.98274098890389,
-      "y": 95.4311343962113,
+      "x": 1825.3291757066393,
+      "y": -19.148994297593568,
       "howto_url": "https://www.youtube.com/watch?v=CkNb6oOHMRw"
     },
     {
@@ -48,8 +48,8 @@
       "name": "リバース・360 — Reverse 360",
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B6",
-      "x": -188.07456179395547,
-      "y": 264.0517770332883,
+      "x": 309.1028310402141,
+      "y": 493.2162265258325,
       "howto_url": "https://www.youtube.com/watch?v=djAWoIq_Tq0"
     },
     {
@@ -57,8 +57,8 @@
       "name": "ウエイト・スイング・ダブル・オン・トラピーズ — Weight Swing Double on Trapeze",
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B7",
-      "x": 0,
-      "y": 440,
+      "x": 308.2471138932013,
+      "y": 124.13803443904806,
       "howto_url": "https://www.youtube.com/watch?v=_0VEPFTzVcI"
     },
     {
@@ -66,8 +66,8 @@
       "name": "ウエイト・スロー・トラピーズ — Weight Throw Trapeze / Freehand Reverse Trapeze",
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B8",
-      "x": 0,
-      "y": 550,
+      "x": 306.1380124008003,
+      "y": 627.83406904591,
       "howto_url": "https://www.youtube.com/watch?v=djAWoIq_Tq0"
     },
     {
@@ -75,8 +75,8 @@
       "name": "スイングアップ・トラピーズ — Swing Up Trapeze",
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B9",
-      "x": 0,
-      "y": 660,
+      "x": 306.02121120749206,
+      "y": 789.6067573417589,
       "howto_url": "https://www.youtube.com/watch?v=Zfyor3Ba8JQ"
     },
     {
@@ -84,8 +84,8 @@
       "name": "360・トゥ・アンダー・マウント — 360 to Under Mount",
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B10",
-      "x": 0,
-      "y": 770,
+      "x": 308.2951234886223,
+      "y": 324.5375718301699,
       "howto_url": "https://www.youtube.com/watch?v=j0jSijPGopw"
     },
     {
@@ -93,8 +93,8 @@
       "name": "ブレインツイスター・360 — Brain Twister 360",
       "category": "ベーシックトリック（5A基礎トリック）",
       "source_cell": "B11",
-      "x": 0,
-      "y": 880,
+      "x": 15.391816263710298,
+      "y": 125.03101159455824,
       "howto_url": "https://www.youtube.com/watch?v=p_JSJ-4bqgE"
     },
     {
@@ -102,8 +102,8 @@
       "name": "360・ジャンプ — 360 Jump",
       "category": "ジャンプ系",
       "source_cell": "B17",
-      "x": 342.21392100032307,
-      "y": -32.52908440772461,
+      "x": 1824.5581523197397,
+      "y": 347.82629431967894,
       "howto_url": "https://www.youtube.com/watch?v=70oJmqjY9Mc"
     },
     {
@@ -111,8 +111,8 @@
       "name": "360・ジャンプ・スイッチ — 360 Jump Switch",
       "category": "ジャンプ系",
       "source_cell": "B18",
-      "x": 320,
-      "y": 110,
+      "x": 1824.6174645320941,
+      "y": 494.4306099636814,
       "howto_url": "https://www.youtube.com/watch?v=vkt-_NBnZ88"
     },
     {
@@ -120,8 +120,8 @@
       "name": "イージー・メルトダウン（ジャンプ） — Easy Meltdown / Meltdown Jump",
       "category": "ジャンプ系",
       "source_cell": "B19",
-      "x": 320,
-      "y": 220,
+      "x": 2115.729528435975,
+      "y": 495.0981340127329,
       "howto_url": "https://www.youtube.com/watch?v=lJGRvtxKPHI"
     },
     {
@@ -129,8 +129,8 @@
       "name": "メルトダウン・ジャンプ — Meltdown Jump",
       "category": "ジャンプ系",
       "source_cell": "B20",
-      "x": 320,
-      "y": 330,
+      "x": 2113.7321669957537,
+      "y": 648.9727775673031,
       "howto_url": "https://www.youtube.com/watch?v=kdmk2ZWPYz8"
     },
     {
@@ -138,8 +138,8 @@
       "name": "メルトダウン・ジャンプ・パス — Meltdown Jump Pass",
       "category": "ジャンプ系",
       "source_cell": "B21",
-      "x": 320,
-      "y": 440,
+      "x": 2113.952897800107,
+      "y": 793.9114123855655,
       "howto_url": "https://www.youtube.com/watch?v=u66PQPBd0d8"
     },
     {
@@ -147,24 +147,24 @@
       "name": "メルトダウン・アンダー・ザ・レッグ・スルー・トラピーズ",
       "category": "ジャンプ系",
       "source_cell": "B22",
-      "x": 320,
-      "y": 550
+      "x": 2426.8987941915802,
+      "y": 987.5136615620323
     },
     {
       "id": "trick-016",
       "name": "レイジー・レッグ（アンダー・ザ・レッグ・スルー・ボトム・マウント）",
       "category": "ジャンプ系",
       "source_cell": "B23",
-      "x": 320,
-      "y": 660
+      "x": 2429.8847932711083,
+      "y": 1139.4920248854153
     },
     {
       "id": "trick-017",
       "name": "グラインド・メルトダウン",
       "category": "ジャンプ系",
       "source_cell": "B24",
-      "x": 320,
-      "y": 770,
+      "x": 2113.7843349136447,
+      "y": 992.4671112019214,
       "howto_url": "https://www.youtube.com/watch?v=-YLXhXoRQrM"
     },
     {
@@ -172,8 +172,8 @@
       "name": "ロック・ウエイト・アラウンド — Lock Weight Around",
       "category": "ストリングストリック系",
       "source_cell": "B27",
-      "x": 640,
-      "y": 0,
+      "x": 943.4479180350597,
+      "y": 683.8175781382589,
       "howto_url": "https://www.youtube.com/watch?v=BMBYYUA9HtE"
     },
     {
@@ -181,8 +181,8 @@
       "name": "スイング・アンロック — Swing Unlock",
       "category": "ストリングストリック系",
       "source_cell": "B28",
-      "x": 640,
-      "y": 110,
+      "x": 622.5523158003543,
+      "y": 502.5023651201321,
       "howto_url": "https://www.youtube.com/watch?v=FCv7HudxdHE"
     },
     {
@@ -190,16 +190,16 @@
       "name": "ロールオーバー — Rollover",
       "category": "ストリングストリック系",
       "source_cell": "B29",
-      "x": 640,
-      "y": 220
+      "x": 2200.047558059526,
+      "y": 1583.5885417923073
     },
     {
       "id": "trick-021",
       "name": "ベーシック・ストール — Basic Stall",
       "category": "ストリングストリック系",
       "source_cell": "B30",
-      "x": 640,
-      "y": 330,
+      "x": 942.3564063206383,
+      "y": 839.072138505557,
       "howto_url": "https://www.youtube.com/watch?v=N0-fvVhXDsA"
     },
     {
@@ -207,24 +207,24 @@
       "name": "ベーシック・ハンガー — hangar (新)",
       "category": "ストリングストリック系",
       "source_cell": "B31",
-      "x": 640,
-      "y": 440
+      "x": 943.2703423649726,
+      "y": 995.1796572653225
     },
     {
       "id": "trick-023",
       "name": "ダブル・オア・ナッシング・ストール",
       "category": "ストリングストリック系",
       "source_cell": "B32",
-      "x": 640,
-      "y": 550
+      "x": 1538.0855217624055,
+      "y": 1621.237327609697
     },
     {
       "id": "trick-024",
       "name": "クロス・アーム・360 — Cross Arm 360",
       "category": "ストリングストリック系",
       "source_cell": "B33",
-      "x": 640,
-      "y": 660,
+      "x": 943.547749379861,
+      "y": 1152.2411409194578,
       "howto_url": "https://www.youtube.com/watch?v=gdm-rKUJf2s"
     },
     {
@@ -232,16 +232,16 @@
       "name": "ウエイト・トゥ・グリーン・トライアングル",
       "category": "ストリングストリック系",
       "source_cell": "B34",
-      "x": 640,
-      "y": 770
+      "x": 1540.245170225367,
+      "y": 1774.5391989702748
     },
     {
       "id": "trick-026",
       "name": "ペンデュラム・グリーン・トライアングル — Pendulum Green Triangle",
       "category": "ストリングストリック系",
       "source_cell": "B35",
-      "x": 640,
-      "y": 880,
+      "x": 1236.9039922727818,
+      "y": 1771.9733632696145,
       "howto_url": "https://www.youtube.com/watch?v=NUNsXNH9WTo"
     },
     {
@@ -249,8 +249,8 @@
       "name": "360＆リバース・フーディーニ・マウント — 360 & Reverse Houdini Mount",
       "category": "ストリングストリック系",
       "source_cell": "B36",
-      "x": 640,
-      "y": 990,
+      "x": 1236.5742411366136,
+      "y": 1516.4741490623726,
       "howto_url": "https://www.youtube.com/watch?v=PcTAsHmUpMg"
     },
     {
@@ -258,8 +258,8 @@
       "name": "ダイジロー・フェイク・グリーン・トライアングル — Daijiro Fake Green Triangle",
       "category": "ストリングストリック系",
       "source_cell": "B37",
-      "x": 640,
-      "y": 1100,
+      "x": 1237.452925670022,
+      "y": 1941.6454306215546,
       "howto_url": "https://www.youtube.com/watch?v=Je1uhqCPYtQ"
     },
     {
@@ -267,8 +267,8 @@
       "name": "5Aニンジャ・バニッシュ（フライング・グリーン・トライアングル)",
       "category": "ストリングストリック系",
       "source_cell": "B38",
-      "x": 640,
-      "y": 1210,
+      "x": 1237.424251151185,
+      "y": 2125.9140678782574,
       "howto_url": "https://www.youtube.com/watch?v=sdVwsQOjQ1k"
     },
     {
@@ -276,24 +276,24 @@
       "name": "クイック・リリース",
       "category": "ストリングストリック系",
       "source_cell": "B39",
-      "x": 640,
-      "y": 1320
+      "x": 2198.1627059142206,
+      "y": 1732.6149839113011
     },
     {
       "id": "trick-031",
       "name": "ロール＆リップコード",
       "category": "ストリングストリック系",
       "source_cell": "B40",
-      "x": 640,
-      "y": 1430
+      "x": 2202.0839134268667,
+      "y": 1464.1692613586526
     },
     {
       "id": "trick-032",
       "name": "ダブル・オア・ナッシング・スイッチ",
       "category": "ストリングストリック系",
       "source_cell": "B41",
-      "x": 640,
-      "y": 1540,
+      "x": 1851.0917070004114,
+      "y": 1790.6623757288028,
       "howto_url": "https://www.youtube.com/watch?v=R0rSGOUXRjA"
     },
     {
@@ -301,8 +301,8 @@
       "name": "ダブル・オン・スピン — Double on Spin",
       "category": "アドバンスドトリック",
       "source_cell": "C3",
-      "x": 960,
-      "y": 0,
+      "x": 637.1341776706296,
+      "y": 324.0069664820953,
       "howto_url": "https://www.youtube.com/watch?v=FePGaf7nmCY"
     },
     {
@@ -310,8 +310,8 @@
       "name": "スイング・アンダー・マウント・リピート — Swing Under Mount Repeat",
       "category": "アドバンスドトリック",
       "source_cell": "C4",
-      "x": 960,
-      "y": 110,
+      "x": 945.1161381830564,
+      "y": 478.59369359380446,
       "howto_url": "https://www.youtube.com/watch?v=n7vqQxWOmFI"
     },
     {
@@ -319,8 +319,8 @@
       "name": "ジャンパー",
       "category": "アドバンスドトリック",
       "source_cell": "C5",
-      "x": 960,
-      "y": 220,
+      "x": 621.7343624145642,
+      "y": 788.4914179018087,
       "howto_url": "https://www.youtube.com/watch?v=vOET1Rdri4Y"
     },
     {
@@ -328,8 +328,8 @@
       "name": "5Aピンホイール — 5A Pinwheel / Big Reverse 360",
       "category": "アドバンスドトリック",
       "source_cell": "C6",
-      "x": 960,
-      "y": 330,
+      "x": 1262.4627386803177,
+      "y": 481.38591629552195,
       "howto_url": "https://www.youtube.com/watch?v=xsF6sFt56Qo"
     },
     {
@@ -337,16 +337,16 @@
       "name": "イーライ・ホップ・チョップ",
       "category": "アドバンスドトリック",
       "source_cell": "C7",
-      "x": 960,
-      "y": 440
+      "x": 3119.4714629094856,
+      "y": 577.3244414534128
     },
     {
       "id": "trick-038",
       "name": "360・エアリアル — 360 Aerial",
       "category": "アドバンスドトリック",
       "source_cell": "C8",
-      "x": 960,
-      "y": 550,
+      "x": 1826.2066245963645,
+      "y": 645.182699299364,
       "howto_url": "https://www.youtube.com/watch?v=NFDgI3p-c1U"
     },
     {
@@ -354,8 +354,8 @@
       "name": "ラビット・サマーソルト — Rabbit Somersault",
       "category": "アドバンスドトリック",
       "source_cell": "C9",
-      "x": 960,
-      "y": 660,
+      "x": 957.2046503308366,
+      "y": 322.81623615424314,
       "howto_url": "https://www.youtube.com/watch?v=27eB9TV8xvU"
     },
     {
@@ -363,8 +363,8 @@
       "name": "ストリング・ディレクション・チェンジ — String Direction Change",
       "category": "アドバンスドトリック",
       "source_cell": "C10",
-      "x": 960,
-      "y": 770,
+      "x": 943.5712482982603,
+      "y": 1319.1093614501422,
       "howto_url": "https://www.youtube.com/watch?v=iZcRAm40m7U"
     },
     {
@@ -372,16 +372,16 @@
       "name": "720（セブントゥエンティ）",
       "category": "アドバンスドトリック",
       "source_cell": "C11",
-      "x": 960,
-      "y": 880
+      "x": 3063.0752745566483,
+      "y": 987.2906160596444
     },
     {
       "id": "trick-042",
       "name": "ディレクション・チェンジ・ダブル・オン・マウント — Direction Change Double on Mount",
       "category": "アドバンスドトリック",
       "source_cell": "C12",
-      "x": 960,
-      "y": 990,
+      "x": 942.716320334123,
+      "y": 1518.2383079894723,
       "howto_url": "https://www.youtube.com/watch?v=pWmE_X_D5Fc"
     },
     {
@@ -389,8 +389,8 @@
       "name": "アーム・キャンセル",
       "category": "アドバンスドトリック",
       "source_cell": "C13",
-      "x": 960,
-      "y": 1100,
+      "x": 940.5200997162372,
+      "y": 1696.4583770272395,
       "howto_url": "https://www.youtube.com/watch?v=vw3R3mIo8rw"
     },
     {
@@ -398,8 +398,8 @@
       "name": "エアリアル・バック・キャッチ",
       "category": "アドバンスドトリック",
       "source_cell": "C14",
-      "x": 960,
-      "y": 1210,
+      "x": 1827.3757875197102,
+      "y": 768.0941341863628,
       "howto_url": "https://www.youtube.com/watch?v=zfhmRvFy_fM"
     },
     {
@@ -407,8 +407,8 @@
       "name": "ショート・ビー・スティング — Short Bee Sting",
       "category": "ビースティング系",
       "source_cell": "C17",
-      "x": 1280,
-      "y": 0,
+      "x": 622.991533937042,
+      "y": 1155.9514993735272,
       "howto_url": "https://www.youtube.com/watch?v=9L9sDqpEMvI"
     },
     {
@@ -416,8 +416,8 @@
       "name": "ハーフ・ビー・スティング — Half Bee Sting",
       "category": "ビースティング系",
       "source_cell": "C18",
-      "x": 1280,
-      "y": 110,
+      "x": 623.7616237431207,
+      "y": 1295.729137836442,
       "howto_url": "https://www.youtube.com/watch?v=fjIFSyJmEfc"
     },
     {
@@ -425,8 +425,8 @@
       "name": "ビー・スティング",
       "category": "ビースティング系",
       "source_cell": "C19",
-      "x": 1280,
-      "y": 220,
+      "x": 625.7993569358904,
+      "y": 1439.7667896401422,
       "howto_url": "https://www.youtube.com/watch?v=p8dt6w4tQss"
     },
     {
@@ -434,8 +434,8 @@
       "name": "ダブル・オン・ビー・スティング",
       "category": "ビースティング系",
       "source_cell": "C20",
-      "x": 1280,
-      "y": 330,
+      "x": 624.8945353310901,
+      "y": 1570.2476605994882,
       "howto_url": "https://www.youtube.com/watch?v=rw6NSG8bvc8"
     },
     {
@@ -443,8 +443,8 @@
       "name": "アドバンスド・リピーティング・ストール",
       "category": "ビースティング系",
       "source_cell": "C21",
-      "x": 1280,
-      "y": 440,
+      "x": 625.4536611067111,
+      "y": 1693.2951100725159,
       "howto_url": "https://www.youtube.com/watch?v=280CoHTip4A"
     },
     {
@@ -452,16 +452,16 @@
       "name": "リバース・ビースティング（新）",
       "category": "ビースティング系",
       "source_cell": "C22",
-      "x": 1280,
-      "y": 550
+      "x": 309.33864527281565,
+      "y": 1569.7408569729105
     },
     {
       "id": "trick-051",
       "name": "ビー・スティング・トゥ・ショルダー",
       "category": "ビースティング系",
       "source_cell": "C23",
-      "x": 1280,
-      "y": 660,
+      "x": 942.8300847293956,
+      "y": 1846.8194036263465,
       "howto_url": "https://www.youtube.com/watch?v=SRoc1wz22S0"
     },
     {
@@ -469,8 +469,8 @@
       "name": "ビー・スティング・ディレクション・チェンジ",
       "category": "ビースティング系",
       "source_cell": "C24",
-      "x": 1280,
-      "y": 770,
+      "x": 627.0385451410255,
+      "y": 1846.208491581075,
       "howto_url": "https://www.youtube.com/watch?v=eKpv-CmIWd4"
     },
     {
@@ -478,8 +478,8 @@
       "name": "ヘリコプター",
       "category": "ヘリコプター系",
       "source_cell": "C27",
-      "x": 1600,
-      "y": 0,
+      "x": 3361.312621335919,
+      "y": 816.8483494510701,
       "howto_url": "https://www.youtube.com/watch?v=Sy21vtEtbg0"
     },
     {
@@ -487,16 +487,16 @@
       "name": "ネイト・ヘリコプター",
       "category": "ヘリコプター系",
       "source_cell": "C28",
-      "x": 1600,
-      "y": 110
+      "x": 3362.0721565093186,
+      "y": 989.3985121190422
     },
     {
       "id": "trick-055",
       "name": "ヘリコプター・グリーン・トライアングル",
       "category": "ヘリコプター系",
       "source_cell": "C29",
-      "x": 1600,
-      "y": 220,
+      "x": 3362.4605075275176,
+      "y": 1146.1890452707628,
       "howto_url": "https://www.youtube.com/watch?v=MjOFRHREtYU"
     },
     {
@@ -504,8 +504,8 @@
       "name": "“Where is my dream?” コンボ",
       "category": "コンボ",
       "source_cell": "C33",
-      "x": 1920,
-      "y": 0,
+      "x": 308.64700149720915,
+      "y": 1695.5460087701022,
       "howto_url": "https://www.youtube.com/watch?v=lhq-EzZMruE"
     },
     {
@@ -513,8 +513,8 @@
       "name": "ビハインド・ザ・バック・ブレインツイスターコンボ",
       "category": "コンボ",
       "source_cell": "C34",
-      "x": 1920,
-      "y": 110,
+      "x": 3972.400358757126,
+      "y": 952.9800336789312,
       "howto_url": "https://www.youtube.com/watch?v=xtLZIuzVycw"
     },
     {
@@ -522,8 +522,8 @@
       "name": "5A1.5トラピーズ — 5A 1.5 Trapeze",
       "category": "5Aマウント系",
       "source_cell": "C37",
-      "x": 2232.3060406538834,
-      "y": -21.98274098890389,
+      "x": 1540.5508429105487,
+      "y": 1152.652321172381,
       "howto_url": "https://www.youtube.com/watch?v=15a9Z76s9aA"
     },
     {
@@ -531,8 +531,8 @@
       "name": "5Aダブル・オア・ナッシング — 5A Double or Nothing",
       "category": "5Aマウント系",
       "source_cell": "C38",
-      "x": 2240,
-      "y": 110,
+      "x": 1541.2665782147792,
+      "y": 1466.46189293561,
       "howto_url": "https://www.youtube.com/watch?v=PttGklvzERU"
     },
     {
@@ -540,8 +540,8 @@
       "name": "5A1.5マウント — 5A 1.5 Mount",
       "category": "5Aマウント系",
       "source_cell": "C39",
-      "x": 2240,
-      "y": 220,
+      "x": 1540.638416450963,
+      "y": 1317.8797253255514,
       "howto_url": "https://www.youtube.com/watch?v=BES8P4ETKiw"
     },
     {
@@ -549,8 +549,8 @@
       "name": "テリーズ・ダブル・オア・ナッシング・マウント",
       "category": "5Aマウント系",
       "source_cell": "C40",
-      "x": 2240,
-      "y": 330,
+      "x": 1847.832748367386,
+      "y": 1460.9450694405757,
       "howto_url": "https://www.youtube.com/watch?v=XuBW-WFsXBk"
     },
     {
@@ -558,8 +558,8 @@
       "name": "ダブル・オア・ナッシング・スイング・リピート",
       "category": "5Aマウント系",
       "source_cell": "C41",
-      "x": 2240,
-      "y": 440,
+      "x": 1849.915351786585,
+      "y": 1632.5937605424485,
       "howto_url": "https://www.youtube.com/watch?v=LDeGaGsJoeg"
     },
     {
@@ -567,8 +567,8 @@
       "name": "ヌンチャク — Nunchaku",
       "category": "ベーシックフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D3",
-      "x": 2560,
-      "y": 0,
+      "x": 3647.1466587182863,
+      "y": -17.89404762499242,
       "howto_url": "https://www.youtube.com/watch?v=06RT4m2QMl8"
     },
     {
@@ -576,16 +576,16 @@
       "name": "ヌンチャクコンボ — Nunchaku Combo",
       "category": "ベーシックフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D4",
-      "x": 2560,
-      "y": 110
+      "x": 3648.143982545125,
+      "y": 153.07470299513716
     },
     {
       "id": "trick-065",
       "name": "カンフー・エアリアル — Kung Fu Aerial",
       "category": "ベーシックフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D5",
-      "x": 2560,
-      "y": 220,
+      "x": 3648.1813591255027,
+      "y": 386.0340615063069,
       "howto_url": "https://www.youtube.com/watch?v=QoIoXQcic5k"
     },
     {
@@ -593,8 +593,8 @@
       "name": "ワンハンド・アンダー・マウント — One Hand Under Mount",
       "category": "ベーシックフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D7",
-      "x": 2560,
-      "y": 330,
+      "x": 3651.5129135333455,
+      "y": 607.8340467837812,
       "howto_url": "https://www.youtube.com/watch?v=5BfYv3Xldes"
     },
     {
@@ -602,8 +602,8 @@
       "name": "リフトアップ・ダブル・オン・マウント — Lift Up Double on Mount",
       "category": "ベーシックフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D8",
-      "x": 2560,
-      "y": 440,
+      "x": 3655.180524819561,
+      "y": 966.027115863488,
       "howto_url": "https://www.youtube.com/watch?v=Doqz-kjIMPY"
     },
     {
@@ -611,32 +611,32 @@
       "name": "ショルダー・ポップ",
       "category": "ベーシックフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D9",
-      "x": 2560,
-      "y": 550
+      "x": 3654.6655431618983,
+      "y": 816.9117257506009
     },
     {
       "id": "trick-069",
       "name": "ペンデュラム（ミゲルバージョン）",
       "category": "アドバンスドフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D12",
-      "x": 2880,
-      "y": 0
+      "x": 3656.376249162832,
+      "y": 1171.7908272144498
     },
     {
       "id": "trick-070",
       "name": "5Aアトム・マウント — 5A Atom Mount",
       "category": "アドバンスドフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D13",
-      "x": 2880,
-      "y": 110
+      "x": 3658.9339798181504,
+      "y": 1308.0137519757843
     },
     {
       "id": "trick-071",
       "name": "ダブル・ピンホイール",
       "category": "アドバンスドフロントサイドトリック(縦トリック基礎)",
       "source_cell": "D14",
-      "x": 2880,
-      "y": 220,
+      "x": 3661.5662971524675,
+      "y": 1469.1082172234767,
       "howto_url": "https://www.youtube.com/watch?v=1oHCgHLhymg"
     },
     {
@@ -644,8 +644,8 @@
       "name": "スライド・スイッチ — Slide Switch",
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D17",
-      "x": 3200,
-      "y": 0,
+      "x": 2768.1670976799237,
+      "y": 103.18336195933075,
       "howto_url": "https://www.youtube.com/watch?v=UA4e255DT7Y"
     },
     {
@@ -653,8 +653,8 @@
       "name": "ハーフ・スイング・リピート — Half Swing Repeat",
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D18",
-      "x": 3200,
-      "y": 110,
+      "x": 2766.4821755623884,
+      "y": 250.27612744133543,
       "howto_url": "https://www.youtube.com/watch?v=m4pPI6z4Sm8"
     },
     {
@@ -662,8 +662,8 @@
       "name": "ブーメラン・スイッチ — Boomerang Switch",
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D19",
-      "x": 3200,
-      "y": 220,
+      "x": 2770.4972404862374,
+      "y": 402.2515605196254,
       "howto_url": "https://www.youtube.com/watch?v=XvEHr7l7e5o"
     },
     {
@@ -671,8 +671,8 @@
       "name": "ウインドミル — Windmill",
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D20",
-      "x": 3200,
-      "y": 330,
+      "x": 2771.1404086830626,
+      "y": 573.5239398543209,
       "howto_url": "https://www.youtube.com/watch?v=F3sinWmM2ZI"
     },
     {
@@ -680,8 +680,8 @@
       "name": "バタフライ（エンジェル・ウイング）",
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D21",
-      "x": 3200,
-      "y": 440,
+      "x": 3064.135229471384,
+      "y": 818.0186891495747,
       "howto_url": "https://www.youtube.com/watch?v=kI4Ksr6iiyg"
     },
     {
@@ -689,8 +689,8 @@
       "name": "ピンチ・プロペラ",
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D22",
-      "x": 3200,
-      "y": 550,
+      "x": 2772.908687607871,
+      "y": 820.0810824547332,
       "howto_url": "https://www.youtube.com/watch?v=wv8T_a8zaYY"
     },
     {
@@ -698,8 +698,8 @@
       "name": "プロペラ",
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D23",
-      "x": 3200,
-      "y": 660,
+      "x": 2778.154695016947,
+      "y": 1126.2016515606424,
       "howto_url": "https://www.youtube.com/watch?v=wv8T_a8zaYY"
     },
     {
@@ -707,8 +707,8 @@
       "name": "オンストリング・プロペラ",
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D24",
-      "x": 3200,
-      "y": 770,
+      "x": 2775.4952723669053,
+      "y": 990.1851118681591,
       "howto_url": "https://www.youtube.com/watch?v=80eSkWW-RR4"
     },
     {
@@ -716,210 +716,20 @@
       "name": "クリップ・スイング",
       "category": "プロペラ・バタフライ系(基礎～プロペラ/バタフライまで)",
       "source_cell": "D25",
-      "x": 3200,
-      "y": 880,
+      "x": 2435.1360839682366,
+      "y": 793.8809842892324,
       "howto_url": "https://www.youtube.com/watch?v=XHkPgOxqbIk"
     }
   ],
   "edges": [
-    {
-      "from": "trick-001",
-      "to": "trick-002",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-002",
-      "to": "trick-003",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-003",
-      "to": "trick-004",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-004",
-      "to": "trick-005",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-005",
-      "to": "trick-006",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-006",
-      "to": "trick-007",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-007",
-      "to": "trick-008",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-008",
-      "to": "trick-009",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-010",
-      "to": "trick-011",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-011",
-      "to": "trick-012",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-012",
-      "to": "trick-013",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-013",
-      "to": "trick-014",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-014",
-      "to": "trick-015",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-015",
-      "to": "trick-016",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-016",
-      "to": "trick-017",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-018",
-      "to": "trick-019",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-019",
-      "to": "trick-020",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-020",
-      "to": "trick-021",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-021",
-      "to": "trick-022",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-022",
-      "to": "trick-023",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-023",
-      "to": "trick-024",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-024",
-      "to": "trick-025",
-      "type": "provisional-category-sequence"
-    },
     {
       "from": "trick-025",
       "to": "trick-026",
       "type": "provisional-category-sequence"
     },
     {
-      "from": "trick-026",
-      "to": "trick-027",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-027",
-      "to": "trick-028",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-028",
-      "to": "trick-029",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-029",
-      "to": "trick-030",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-030",
-      "to": "trick-031",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-031",
-      "to": "trick-032",
-      "type": "provisional-category-sequence"
-    },
-    {
       "from": "trick-033",
       "to": "trick-034",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-034",
-      "to": "trick-035",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-035",
-      "to": "trick-036",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-036",
-      "to": "trick-037",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-037",
-      "to": "trick-038",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-038",
-      "to": "trick-039",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-039",
-      "to": "trick-040",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-040",
-      "to": "trick-041",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-041",
-      "to": "trick-042",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-042",
-      "to": "trick-043",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-043",
-      "to": "trick-044",
       "type": "provisional-category-sequence"
     },
     {
@@ -943,21 +753,6 @@
       "type": "provisional-category-sequence"
     },
     {
-      "from": "trick-049",
-      "to": "trick-050",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-050",
-      "to": "trick-051",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-051",
-      "to": "trick-052",
-      "type": "provisional-category-sequence"
-    },
-    {
       "from": "trick-053",
       "to": "trick-054",
       "type": "provisional-category-sequence"
@@ -965,31 +760,6 @@
     {
       "from": "trick-054",
       "to": "trick-055",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-056",
-      "to": "trick-057",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-058",
-      "to": "trick-059",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-059",
-      "to": "trick-060",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-060",
-      "to": "trick-061",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-061",
-      "to": "trick-062",
       "type": "provisional-category-sequence"
     },
     {
@@ -1008,16 +778,6 @@
       "type": "provisional-category-sequence"
     },
     {
-      "from": "trick-066",
-      "to": "trick-067",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-067",
-      "to": "trick-068",
-      "type": "provisional-category-sequence"
-    },
-    {
       "from": "trick-069",
       "to": "trick-070",
       "type": "provisional-category-sequence"
@@ -1028,44 +788,273 @@
       "type": "provisional-category-sequence"
     },
     {
-      "from": "trick-072",
-      "to": "trick-073",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-073",
-      "to": "trick-074",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-074",
-      "to": "trick-075",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-075",
-      "to": "trick-076",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-076",
-      "to": "trick-077",
-      "type": "provisional-category-sequence"
-    },
-    {
-      "from": "trick-077",
-      "to": "trick-078",
-      "type": "provisional-category-sequence"
-    },
-    {
       "from": "trick-078",
       "to": "trick-079",
       "type": "provisional-category-sequence"
     },
     {
-      "from": "trick-079",
-      "to": "trick-080",
-      "type": "provisional-category-sequence"
+      "from": "trick-002",
+      "to": "trick-003"
+    },
+    {
+      "from": "trick-003",
+      "to": "trick-001"
+    },
+    {
+      "from": "trick-001",
+      "to": "trick-063"
+    },
+    {
+      "from": "trick-001",
+      "to": "trick-072"
+    },
+    {
+      "from": "trick-073",
+      "to": "trick-072"
+    },
+    {
+      "from": "trick-074",
+      "to": "trick-073"
+    },
+    {
+      "from": "trick-074",
+      "to": "trick-075"
+    },
+    {
+      "from": "trick-074",
+      "to": "trick-037"
+    },
+    {
+      "from": "trick-075",
+      "to": "trick-076"
+    },
+    {
+      "from": "trick-075",
+      "to": "trick-077"
+    },
+    {
+      "from": "trick-077",
+      "to": "trick-079"
+    },
+    {
+      "from": "trick-066",
+      "to": "trick-068"
+    },
+    {
+      "from": "trick-068",
+      "to": "trick-057"
+    },
+    {
+      "from": "trick-068",
+      "to": "trick-067"
+    },
+    {
+      "from": "trick-067",
+      "to": "trick-069"
+    },
+    {
+      "from": "trick-003",
+      "to": "trick-010"
+    },
+    {
+      "from": "trick-011",
+      "to": "trick-010"
+    },
+    {
+      "from": "trick-011",
+      "to": "trick-038"
+    },
+    {
+      "from": "trick-010",
+      "to": "trick-012"
+    },
+    {
+      "from": "trick-012",
+      "to": "trick-013"
+    },
+    {
+      "from": "trick-013",
+      "to": "trick-014"
+    },
+    {
+      "from": "trick-038",
+      "to": "trick-044"
+    },
+    {
+      "from": "trick-014",
+      "to": "trick-080"
+    },
+    {
+      "from": "trick-014",
+      "to": "trick-015"
+    },
+    {
+      "from": "trick-014",
+      "to": "trick-017"
+    },
+    {
+      "from": "trick-002",
+      "to": "trick-009"
+    },
+    {
+      "from": "trick-005",
+      "to": "trick-002"
+    },
+    {
+      "from": "trick-005",
+      "to": "trick-008"
+    },
+    {
+      "from": "trick-008",
+      "to": "trick-004"
+    },
+    {
+      "from": "trick-008",
+      "to": "trick-033"
+    },
+    {
+      "from": "trick-035",
+      "to": "trick-045"
+    },
+    {
+      "from": "trick-047",
+      "to": "trick-050"
+    },
+    {
+      "from": "trick-050",
+      "to": "trick-056"
+    },
+    {
+      "from": "trick-004",
+      "to": "trick-006"
+    },
+    {
+      "from": "trick-006",
+      "to": "trick-007"
+    },
+    {
+      "from": "trick-008",
+      "to": "trick-019"
+    },
+    {
+      "from": "trick-019",
+      "to": "trick-035"
+    },
+    {
+      "from": "trick-033",
+      "to": "trick-039"
+    },
+    {
+      "from": "trick-034",
+      "to": "trick-036"
+    },
+    {
+      "from": "trick-043",
+      "to": "trick-051"
+    },
+    {
+      "from": "trick-052",
+      "to": "trick-051"
+    },
+    {
+      "from": "trick-040",
+      "to": "trick-042"
+    },
+    {
+      "from": "trick-043",
+      "to": "trick-042"
+    },
+    {
+      "from": "trick-024",
+      "to": "trick-058"
+    },
+    {
+      "from": "trick-058",
+      "to": "trick-060"
+    },
+    {
+      "from": "trick-060",
+      "to": "trick-059"
+    },
+    {
+      "from": "trick-059",
+      "to": "trick-023"
+    },
+    {
+      "from": "trick-019",
+      "to": "trick-018"
+    },
+    {
+      "from": "trick-018",
+      "to": "trick-021"
+    },
+    {
+      "from": "trick-021",
+      "to": "trick-022"
+    },
+    {
+      "from": "trick-022",
+      "to": "trick-024"
+    },
+    {
+      "from": "trick-024",
+      "to": "trick-040"
+    },
+    {
+      "from": "trick-040",
+      "to": "trick-027"
+    },
+    {
+      "from": "trick-027",
+      "to": "trick-026"
+    },
+    {
+      "from": "trick-026",
+      "to": "trick-028"
+    },
+    {
+      "from": "trick-028",
+      "to": "trick-029"
+    },
+    {
+      "from": "trick-060",
+      "to": "trick-061"
+    },
+    {
+      "from": "trick-061",
+      "to": "trick-062"
+    },
+    {
+      "from": "trick-062",
+      "to": "trick-032"
+    },
+    {
+      "from": "trick-075",
+      "to": "trick-053"
+    },
+    {
+      "from": "trick-077",
+      "to": "trick-041"
+    },
+    {
+      "from": "trick-061",
+      "to": "trick-031"
+    },
+    {
+      "from": "trick-061",
+      "to": "trick-020"
+    },
+    {
+      "from": "trick-061",
+      "to": "trick-030"
+    },
+    {
+      "from": "trick-049",
+      "to": "trick-052"
+    },
+    {
+      "from": "trick-016",
+      "to": "trick-015"
     }
   ]
 }
