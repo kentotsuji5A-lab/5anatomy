@@ -321,6 +321,8 @@ function drawEdges(){
     hitLine.setAttribute("x2",b.x+115);
     hitLine.setAttribute("y2",b.y+32);
     hitLine.setAttribute("class","edge-hit");
+    hitLine.style.pointerEvents = "stroke";
+    hitLine.style.cursor = "pointer";
 
     hitLine.addEventListener("click",e=>{
       e.stopPropagation();
