@@ -930,6 +930,7 @@ function pointerDistance(a,b){
 
 map.addEventListener("pointerdown",e=>{
   if(e.target.closest(".node"))return;
+  if(e.target.closest(".edge-hit"))return;
 
   activePointers.set(e.pointerId,{
     x:e.clientX,
