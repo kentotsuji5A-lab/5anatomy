@@ -53,14 +53,33 @@ nav a{color:var(--green);text-decoration:none;margin-left:15px;font-size:12px}
   transform-origin:0 0
 }
 #edges{
-  position:absolute;width:3500px;height:3500px;
-  overflow:visible;pointer-events:none
+  position:absolute;
+  width:3500px;
+  height:3500px;
+  overflow:visible;
+  pointer-events:auto;
 }
+
 .edge{
-  stroke:#555a65;stroke-width:3;fill:none;
-  pointer-events:stroke;cursor:pointer
+  stroke:#555a65;
+  stroke-width:3;
+  fill:none;
+  pointer-events:none;
 }
-.edge.selected{stroke:#ff5555;stroke-width:6}
+
+.edge.selected{
+  stroke:#ff5555;
+  stroke-width:6;
+}
+
+/* スマホ用の透明な線タップ判定 */
+.edge-hit{
+  stroke:transparent;
+  stroke-width:24;
+  fill:none;
+  pointer-events:stroke;
+  cursor:pointer;
+}
 .node{
   position:absolute;width:230px;min-height:65px;padding:12px;
   border-radius:8px;background:#1c1e25;
@@ -275,6 +294,7 @@ function drawEdges(){
     const b = nodes.find(n=>n.id===edge.to);
     if(!a||!b)return;
 
+    // 表示用の線
     const line = document.createElementNS(
       "http://www.w3.org/2000/svg","line"
     );
@@ -284,19 +304,38 @@ function drawEdges(){
     line.setAttribute("x2",b.x+115);
     line.setAttribute("y2",b.y+32);
     line.setAttribute("class","edge");
-    line.style.pointerEvents=editMode?"stroke":"none";
 
-    if(selectedEdge===index)line.classList.add("selected");
-
-    line.addEventListener("click",e=>{
-      e.stopPropagation();
-      if(!editMode)return;
-      selectedEdge=index;
-      drawEdges();
-      setStatus("線を選択中。DELETE LINEで削除できます。");
-    });
+    if(selectedEdge===index){
+      line.classList.add("selected");
+    }
 
     svg.appendChild(line);
+
+    // タップ判定用の透明な太い線
+    const hitLine = document.createElementNS(
+      "http://www.w3.org/2000/svg","line"
+    );
+
+    hitLine.setAttribute("x1",a.x+115);
+    hitLine.setAttribute("y1",a.y+32);
+    hitLine.setAttribute("x2",b.x+115);
+    hitLine.setAttribute("y2",b.y+32);
+    hitLine.setAttribute("class","edge-hit");
+
+    hitLine.addEventListener("click",e=>{
+      e.stopPropagation();
+
+      if(!editMode)return;
+
+      selectedEdge=index;
+      drawEdges();
+
+      setStatus(
+        "線を選択しました。DELETE LINEを押してください。"
+      );
+    });
+
+    svg.appendChild(hitLine);
   });
 }
 
