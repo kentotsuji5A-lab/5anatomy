@@ -504,7 +504,7 @@ function showDetail(node) {
 function validateData(d) {
   if (!d || !Array.isArray(d.categories) ||
       !Array.isArray(d.nodes)) {
-    throw new Error("JSONにcategoriesまたはnodesがありません");
+    throw new Error("にcategoriesまたはnodesがありません");
   }
 
   if (!Array.isArray(d.edges)) {
@@ -773,6 +773,72 @@ map.addEventListener("wheel",e => {
   e.preventDefault();
   zoom(e.deltaY<0?1.1:0.9);
 },{passive:false});
+
+// ===== PC DETAIL DRAG =====
+const detail=$("detail");
+const detailHeader=$("detailHeader");
+
+let detailDrag=null;
+
+detailHeader.addEventListener("pointerdown",e=>{
+
+  if(window.innerWidth<=600)return;
+  if(e.target.closest("#close"))return;
+
+  e.preventDefault();
+
+  const rect=detail.getBoundingClientRect();
+
+  detail.style.left=rect.left+"px";
+  detail.style.top=rect.top+"px";
+  detail.style.right="auto";
+  detail.style.bottom="auto";
+
+  detailDrag={
+    pointerId:e.pointerId,
+    startX:e.clientX,
+    startY:e.clientY,
+    left:rect.left,
+    top:rect.top
+  };
+
+  detailHeader.setPointerCapture(e.pointerId);
+});
+
+detailHeader.addEventListener("pointermove",e=>{
+
+  if(!detailDrag)return;
+  if(e.pointerId!==detailDrag.pointerId)return;
+
+  const dx=e.clientX-detailDrag.startX;
+  const dy=e.clientY-detailDrag.startY;
+
+  const width=detail.offsetWidth;
+  const height=detail.offsetHeight;
+
+  let newLeft=detailDrag.left+dx;
+  let newTop=detailDrag.top+dy;
+
+  newLeft=Math.max(
+    0,
+    Math.min(newLeft,window.innerWidth-width)
+  );
+
+  newTop=Math.max(
+    0,
+    Math.min(newTop,window.innerHeight-height)
+  );
+
+  detail.style.left=newLeft+"px";
+  detail.style.top=newTop+"px";
+});
+
+function stopDetailDrag(){
+  detailDrag=null;
+}
+
+detailHeader.addEventListener("pointerup",stopDetailDrag);
+detailHeader.addEventListener("pointercancel",stopDetailDrag);
 
 // JSON読み込み
 
