@@ -174,8 +174,8 @@
       "name": "ロック・ウエイト・アラウンド — Lock Weight Around",
       "category": "ストリングストリック系",
       "source_cell": "B27",
-      "x": 943.4479180350597,
-      "y": 683.8175781382589,
+      "x": 945.9908296688805,
+      "y": 653.2051745231005,
       "howto_url": "https://www.youtube.com/watch?v=BMBYYUA9HtE"
     },
     {
@@ -192,8 +192,8 @@
       "name": "ロールオーバー — Rollover",
       "category": "ストリングストリック系",
       "source_cell": "B29",
-      "x": 2200.047558059526,
-      "y": 1583.5885417923073,
+      "x": 946.6718428656293,
+      "y": 776.1361268467793,
       "howto_url": "https://youtu.be/Dl3j-mdOKeA?si=yZOvO6zmgwtsfckh"
     },
     {
@@ -201,8 +201,8 @@
       "name": "ベーシック・ストール — Basic Stall",
       "category": "ストリングストリック系",
       "source_cell": "B30",
-      "x": 942.3564063206383,
-      "y": 839.072138505557,
+      "x": 946.7047852144717,
+      "y": 886.9551645704012,
       "howto_url": "https://www.youtube.com/watch?v=N0-fvVhXDsA"
     },
     {
@@ -210,8 +210,8 @@
       "name": "ベーシック・ハンガー — hangar (新)",
       "category": "ストリングストリック系",
       "source_cell": "B31",
-      "x": 943.2703423649726,
-      "y": 995.1796572653225
+      "x": 944.8088039034342,
+      "y": 1019.8781074734145
     },
     {
       "id": "trick-023",
@@ -993,10 +993,6 @@
       "to": "trick-018"
     },
     {
-      "from": "trick-018",
-      "to": "trick-021"
-    },
-    {
       "from": "trick-021",
       "to": "trick-022"
     },
@@ -1050,10 +1046,6 @@
     },
     {
       "from": "trick-061",
-      "to": "trick-020"
-    },
-    {
-      "from": "trick-061",
       "to": "trick-030"
     },
     {
@@ -1063,6 +1055,14 @@
     {
       "from": "trick-016",
       "to": "trick-015"
+    },
+    {
+      "from": "trick-018",
+      "to": "trick-020"
+    },
+    {
+      "from": "trick-020",
+      "to": "trick-021"
     }
   ]
 }
